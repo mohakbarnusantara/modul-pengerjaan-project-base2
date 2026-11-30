@@ -260,7 +260,7 @@ git status
 git commit -m "Kondisi awal v1: API katalog buku Perpusda Sulteng"
 git branch -M main
 git tag v1.0.0
-git remote add origin https://github.com/USERNAME_AKBAR/api-perpusda-sulteng-kelompok4.git
+git remote add origin https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4.git
 git push -u origin main
 git push origin v1.0.0
 ```
@@ -275,8 +275,8 @@ git push origin v1.0.0
 
 ### 1.1 Perintah Git Awal Maira
 ```bash
-git clone https://github.com/USERNAME_AKBAR/api-perpusda-sulteng-kelompok4.git
-cd api-perpusda-sulteng-kelompok4
+git clone https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4.git
+cd project-base-2-api-kelompok-4
 git checkout main
 git pull origin main
 git switch -c feat/integrasi-public-api
@@ -574,8 +574,8 @@ git push origin main
 
 ### 2.1 Perintah Git Awal Andhin
 ```bash
-git clone https://github.com/USERNAME_AKBAR/api-perpusda-sulteng-kelompok4.git
-cd api-perpusda-sulteng-kelompok4
+git clone https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4.git
+cd project-base-2-api-kelompok-4
 git checkout main
 git pull origin main
 git switch -c feat/keamanan-autentikasi
@@ -1572,8 +1572,8 @@ git push origin main
 
 ### 4.1 Perintah Git Awal & Instalasi Package (Bagus)
 ```bash
-git clone https://github.com/USERNAME_AKBAR/api-perpusda-sulteng-kelompok4.git
-cd api-perpusda-sulteng-kelompok4
+git clone https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4.git
+cd project-base-2-api-kelompok-4
 git checkout main
 git pull origin main
 git switch -c feat/graphql-client-konsol
@@ -3482,8 +3482,8 @@ git push origin main
 
 ### 5.1 Perintah Git Awal Cuti
 ```bash
-git clone https://github.com/USERNAME_AKBAR/api-perpusda-sulteng-kelompok4.git
-cd api-perpusda-sulteng-kelompok4
+git clone https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4.git
+cd project-base-2-api-kelompok-4
 git checkout main
 git pull origin main
 git switch -c docs/openapi-testing
