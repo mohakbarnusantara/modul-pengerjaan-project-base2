@@ -1,25 +1,27 @@
-# Modul Alur Pengerjaan Proyek Kelompok 4 (100% Kode Lengkap Bertahap v1 -> v2)
+# Modul Alur Pengerjaan Proyek Kelompok 4 (Panduan Tempel & Ganti Baris demi Baris)
 
-Dokumen ini memuat **seluruh kode program proyek secara utuh tanpa ada satu baris pun yang disingkat atau dilewatkan**, dibagi ke dalam **Tahap 0 s/d Tahap 5** untuk **Akbar**, **Maira**, **Andhin**, **Bagus**, dan **Cuti** beserta perintah Git masing-masing.
+Repository GitHub Kelompok 4: `https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4.git`
+
+Panduan ini dirancang seperti **Modul Praktikum** agar setiap anggota (**Akbar**, **Maira**, **Andhin**, **Bagus**, **Cuti**) tahu persis:
+1. **Di atas / di bawah baris komentar apa** sebuah kode harus ditempel, atau **bagian mana sampai mana** yang harus dihapus dan diganti.
+2. **Kode utuh `server.js` pada akhir setiap tahap**, sehingga jika anggota ragu saat menyisipkan potongan kode, ia cukup menyalin bagian **"Kode Utuh `server.js` Hasil Akhir Tahap Ini"** dan `git diff` tetap hanya mencatat bagian miliknya.
 
 ---
 
-## Ringkasan Pembagian Peran & Branch
+## Ringkasan Urutan Pengerjaan Tim
 
-| Tahap | Nama Anggota | Nama Branch | File & Bagian Kode yang Dikerjakan |
+| Tahap | Anggota | Branch | Ringkasan Tugas |
 | :---: | :--- | :--- | :--- |
-| **Tahap 0** | **Akbar** | `main` (`tag: v1.0.0`) | Inisialisasi repo, `.gitignore`, `package.json` awal, `data/buku.json`, `data/peminjaman.json`, `server.js` versi `v1` awal, & undang 4 kolaborator. |
-| **Tahap 1** | **Maira** | `feat/integrasi-public-api` | Fungsi waktu/ISBN & integrasi 2 Public API di `server.js` (`ambilMetadataOpenLibrary`, `cekHariLiburNager`, `statusLayananHariIni`, `hitungJatuhTempoKerja`). |
-| **Tahap 2** | **Andhin** | `feat/keamanan-autentikasi` | File `buat-pengguna.js`, setup lokal `.env` & `data/kunci-api.json`, helper data/request, seluruh fungsi keamanan (`periksaKunciApi`, `scryptSync`, JWT `HS256`, `wajibLogin`, `wajibPeran`), & `tanganiLogin` di `server.js`. |
-| **Tahap 3** | **Akbar** | `feat/rest-versioning` | Penerjemah versi (`bentukBukuV1`, `bentukBukuV2`), logika bisnis buku & peminjaman, seluruh handler REST `/v1/books`, `/v2/books`, `/v2/loans`, serta `router` (+ header `Sunset`) di `server.js`. |
-| **Tahap 4** | **Bagus** | `feat/graphql-client-konsol` | Install `graphql@16`, update `package.json`, bagian GraphQL (`schema`, related data, privasi `loans`, `resolver`, `tanganiGraphQL`) di `server.js`, serta file `client-konsol.js` penuh. |
-| **Tahap 5** | **Cuti** | `docs/openapi-testing` (`tag: v2.0.0`) | File `openapi.yaml`, `postman_collection.json`, `README.md`, merge akhir ke `main`, dan rilis tag `v2.0.0`. |
+| **Tahap 0** | **Akbar** | `main` (`tag: v1.0.0`) | Buat repo awal `v1` (`/books` flat JSON), `.gitignore`, `package.json`, `data/buku.json`, `data/peminjaman.json`, push ke GitHub, & undang kolaborator. |
+| **Tahap 1** | **Maira** | `feat/integrasi-public-api` | Sisipkan helper waktu/ISBN & integrasi **Open Library** + **Nager.Date** (`AbortSignal.timeout(4000)` + *fallback*) di `server.js`. |
+| **Tahap 2** | **Andhin** | `feat/keamanan-autentikasi` | Buat `buat-pengguna.js`, file lokal `.env` & `data/kunci-api.json`, serta tambahkan `x-api-key`, `scryptSync`, JWT `HS256`, `wajibLogin`, `wajibPeran`, dan `POST /login` di `server.js`. |
+| **Tahap 3** | **Akbar** | `feat/rest-versioning` | Tambahkan `bentukBukuV2`, logika bisnis buku & peminjaman, CRUD `/v2/books` & `/v2/loans`, serta ubah `/books` lama menjadi `/v1/books` + header `Sunset`. |
+| **Tahap 4** | **Bagus** | `feat/graphql-client-konsol` | Pasang `graphql@16`, sisipkan schema & resolver `POST /graphql` di `server.js`, dan buat aplikasi `client-konsol.js`. |
+| **Tahap 5** | **Cuti** | `docs/openapi-testing` (`tag: v2.0.0`) | Buat `openapi.yaml`, `postman_collection.json`, `README.md`, merge ke `main`, dan beri tag rilis `v2.0.0`. |
 
 ---
 
-## Persiapan Identitas Git (Wajib Dijalankan di Laptop Masing-Masing)
-
-Sebelum mulai, setiap anggota wajib menjalankan perintah ini di terminal laptop masing-masing (ganti dengan nama asli & email GitHub masing-masing):
+## Pengaturan Identitas Git (Wajib Dijalankan Sekali di Laptop Masing-Masing)
 
 ```bash
 git config --global user.name "Nama Lengkap Anda"
@@ -30,9 +32,9 @@ git config --global user.email "email-github-anda@contoh.com"
 
 # TAHAP 0 — Inisialisasi Proyek `v1` & Repository GitHub (Akbar)
 
-Pada tahap awal ini, **Akbar** membuat struktur dasar `v1` (kondisi Sub-CPMK 4), melakukan commit pertama, memberi tag `v1.0.0`, mengunggah ke GitHub, dan mengundang 4 anggota lainnya sebagai kolaborator.
+Pada tahap ini **Akbar** membuat 5 file awal di folder proyek kosong lalu mengunggahnya ke GitHub sebagai versi `v1.0.0`.
 
-### 0.1 Buat File `.gitignore`
+### Langkah 1 — Buat File `.gitignore` (sejajar dengan `server.js`)
 ```text
 node_modules/
 .env
@@ -40,7 +42,7 @@ data/pengguna.json
 data/kunci-api.json
 ```
 
-### 0.2 Buat File `package.json` (Versi Awal `v1`)
+### Langkah 2 — Buat File `package.json` (sejajar dengan `server.js`)
 ```json
 {
   "name": "projek-api-kelompok-4",
@@ -56,7 +58,7 @@ data/kunci-api.json
 }
 ```
 
-### 0.3 Buat File `data/buku.json`
+### Langkah 3 — Buat Folder `data` lalu Buat File `data/buku.json`
 ```json
 [
   {
@@ -102,7 +104,7 @@ data/kunci-api.json
 ]
 ```
 
-### 0.4 Buat File `data/peminjaman.json`
+### Langkah 4 — Buat File `data/peminjaman.json` di dalam Folder `data`
 ```json
 [
   {
@@ -153,17 +155,18 @@ data/kunci-api.json
 ]
 ```
 
-### 0.5 Buat File `server.js` (Versi Awal `v1`)
+### Langkah 5 — Buat File `server.js` (Kondisi Awal `v1`)
 ```javascript
 const http = require('http');
 const fs = require('fs/promises');
 const path = require('path');
 
+// ---------- konfigurasi & konstanta ----------
 const PORT = Number(process.env.PORT) || 3000;
 const FILE_BUKU = path.join(__dirname, 'data', 'buku.json');
 
 console.log('==============================================================');
-console.log('API Layanan Katalog & Peminjaman Buku — Perpusda Sulteng (v1)');
+console.log('API Layanan Katalog & Peminjaman Buku — Perpusda Sulteng');
 console.log('Kelompok 4 — Mata Kuliah Rekayasa API (F09252013)');
 console.log('==============================================================');
 
@@ -181,13 +184,14 @@ function kirimError(res, statusCode, pesan) {
   kirimJSON(res, statusCode, { error: pesan });
 }
 
+
 // ---------- helper data ----------
 async function bacaDataBuku() {
   const isi = (await fs.readFile(FILE_BUKU, 'utf8')).trim();
   return isi ? JSON.parse(isi) : [];
 }
 
-// ---------- penerjemah bentuk versi (/v1) ----------
+// ---------- penerjemah bentuk versi (/v1 vs /v2) ----------
 function bentukBukuV1(buku) {
   return {
     id: buku.id,
@@ -252,7 +256,7 @@ server.listen(PORT, () => {
 });
 ```
 
-### 0.6 Perintah Git Akbar (Tahap 0)
+### Langkah 6 — Perintah Git Akbar (Tahap 0)
 ```bash
 git init
 git add .gitignore package.json data/buku.json data/peminjaman.json server.js
@@ -264,16 +268,16 @@ git remote add origin https://github.com/mohakbarnusantara/project-base-2-api-ke
 git push -u origin main
 git push origin v1.0.0
 ```
-*(Setelah push, Akbar membuka GitHub -> Settings -> Collaborators -> Add people -> mengundang Maira, Andhin, Bagus, dan Cuti).*
+> Setelah push selesai, buka `https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4/settings/access` lalu undang akun GitHub **Maira**, **Andhin**, **Bagus**, dan **Cuti**.
 
 ---
 
 # TAHAP 1 — Integrasi 2 Public API Lanjutan (Maira)
 
 **Branch:** `feat/integrasi-public-api`
-**Tugas Maira:** Menambahkan helper normalisasi ISBN & waktu WITA serta integrasi **Open Library API** (`ambilMetadataOpenLibrary`) dan **Nager.Date Public Holiday API** (`cekHariLiburNager`, `statusLayananHariIni`, `hitungJatuhTempoKerja`) lengkap dengan `AbortSignal.timeout(4000)` dan *fallback*.
+Pada tahap ini **Maira** hanya perlu menyisipkan **1 blok kode** ke dalam `server.js`. Tidak ada kode lama yang dihapus.
 
-### 1.1 Perintah Git Awal Maira
+### Langkah 1 — Clone Repository & Buat Branch `feat/integrasi-public-api`
 ```bash
 git clone https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4.git
 cd project-base-2-api-kelompok-4
@@ -282,12 +286,18 @@ git pull origin main
 git switch -c feat/integrasi-public-api
 ```
 
-### 1.2 Kode Lengkap yang Ditambahkan Maira ke `server.js`
+### Langkah 2 — Sisipkan Kode Integrasi 2 Public API di `server.js`
 
-Sisipkan kode berikut di `server.js` tepat di atas `// ---------- penerjemah bentuk versi (/v1) ----------`:
+1. Buka file `server.js`.
+2. **Cari baris komentar berikut** (berada tepat di bawah fungsi `bacaDataBuku`):
+   ```javascript
+   // ---------- penerjemah bentuk versi (/v1 vs /v2) ----------
+   function bentukBukuV1(buku) {
+   ```
+3. **Tempelkan kode berikut TEPAT DI ATAS baris `// ---------- penerjemah bentuk versi (/v1 vs /v2) ----------`** (yakni di antara kurung kurawal penutup `bacaDataBuku` dan `// ---------- penerjemah bentuk versi (/v1 vs /v2) ----------`):
 
 ```javascript
-// ---------- helper waktu & normalisasi ----------
+// ---------- helper request & waktu ----------
 
 function normalisasiIsbn(isbn) {
   return String(isbn || '').replace(/[-\s]/g, '').trim().toUpperCase();
@@ -554,7 +564,376 @@ async function hitungJatuhTempoKerja(tanggalPinjam) {
 
 ```
 
-### 1.3 Perintah Git Commit & Merge Maira
+### (Alternatif Anti-Bingung Maira) Kode Utuh `server.js` Hasil Akhir Tahap 1
+Jika Maira ingin memastikan posisi barisnya 100% tepat, Maira dapat langsung mengganti seluruh isi `server.js` dengan kode utuh Tahap 1 berikut:
+
+```javascript
+const http = require('http');
+const fs = require('fs/promises');
+const path = require('path');
+
+// ---------- konfigurasi & konstanta ----------
+const PORT = Number(process.env.PORT) || 3000;
+const FILE_BUKU = path.join(__dirname, 'data', 'buku.json');
+
+console.log('==============================================================');
+console.log('API Layanan Katalog & Peminjaman Buku — Perpusda Sulteng');
+console.log('Kelompok 4 — Mata Kuliah Rekayasa API (F09252013)');
+console.log('==============================================================');
+
+// ---------- helper respons ----------
+function kirimJSON(res, statusCode, data) {
+  const body = JSON.stringify(data);
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': Buffer.byteLength(body)
+  });
+  res.end(body);
+}
+
+function kirimError(res, statusCode, pesan) {
+  kirimJSON(res, statusCode, { error: pesan });
+}
+
+
+// ---------- helper data ----------
+async function bacaDataBuku() {
+  const isi = (await fs.readFile(FILE_BUKU, 'utf8')).trim();
+  return isi ? JSON.parse(isi) : [];
+}
+
+// ---------- helper request & waktu ----------
+
+function normalisasiIsbn(isbn) {
+  return String(isbn || '').replace(/[-\s]/g, '').trim().toUpperCase();
+}
+
+function tanggalHariIniWita() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Makassar',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+}
+
+function formatTanggalUtc(objekTanggal) {
+  const tahun = objekTanggal.getUTCFullYear();
+  const bulan = String(objekTanggal.getUTCMonth() + 1).padStart(2, '0');
+  const hari = String(objekTanggal.getUTCDate()).padStart(2, '0');
+  return `${tahun}-${bulan}-${hari}`;
+}
+
+
+// ---------- integrasi 2 public API dengan resilience ----------
+async function ambilMetadataOpenLibrary(isbn) {
+  const isbnBersih = normalisasiIsbn(isbn);
+  const url = `https://openlibrary.org/api/books?bibkeys=ISBN:${encodeURIComponent(isbnBersih)}&format=json&jscmd=data`;
+
+  console.log(`  memanggil Open Library untuk ISBN: ${isbnBersih}`);
+
+  let res;
+  try {
+    res = await fetch(url, { signal: AbortSignal.timeout(4000) });
+  } catch (err) {
+    console.warn(`  [fallback Open Library] Network/timeout error: ${err.message}`);
+    return {
+      source: 'Open Library (Fallback)',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: `Fallback aktif: Open Library tidak dapat dihubungi (${err.message}). Menampilkan data katalog lokal Perpusda Sulteng`
+    };
+  }
+
+  if (!res.ok) {
+    console.warn(`  [fallback Open Library] HTTP error status ${res.status}`);
+    return {
+      source: 'Open Library (Fallback)',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: `Fallback aktif: Open Library menjawab dengan status ${res.status}. Menampilkan data katalog lokal Perpusda Sulteng`
+    };
+  }
+
+  let data;
+  try {
+    data = await res.json();
+  } catch (err) {
+    return {
+      source: 'Open Library (Fallback)',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: 'Fallback aktif: respons Open Library bukan JSON yang valid'
+    };
+  }
+
+  const kunci = `ISBN:${isbnBersih}`;
+  const info = data && data[kunci] ? data[kunci] : null;
+  if (!info) {
+    return {
+      source: 'Open Library',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: 'ISBN belum terdaftar pada katalog publik Open Library (menggunakan metadata lokal Perpusda Sulteng)'
+    };
+  }
+
+  const daftarPenulis = Array.isArray(info.authors)
+    ? info.authors.map((a) => a.name).filter(Boolean)
+    : [];
+  const penerbit = Array.isArray(info.publishers) && info.publishers.length > 0
+    ? info.publishers.map((p) => p.name).filter(Boolean).join(', ')
+    : null;
+
+  return {
+    source: 'Open Library',
+    found: true,
+    isbn: isbnBersih,
+    title: info.title || null,
+    authors: daftarPenulis,
+    publisher: penerbit,
+    publishDate: info.publish_date || null,
+    numberOfPages: typeof info.number_of_pages === 'number' ? info.number_of_pages : null,
+    infoUrl: info.url || null,
+    note: 'Metadata bibliografi berhasil diperkaya dari Open Library'
+  };
+}
+
+async function cekHariLiburNager(tahun) {
+  const url = `https://date.nager.at/api/v3/PublicHolidays/${tahun}/ID`;
+  console.log(`  memanggil Nager.Date untuk kalender libur tahun: ${tahun}`);
+
+  let res;
+  try {
+    res = await fetch(url, { signal: AbortSignal.timeout(4000) });
+  } catch (err) {
+    console.warn(`  [fallback Nager.Date] Network/timeout error: ${err.message}`);
+    return {
+      berhasil: false,
+      daftarLibur: [],
+      catatanError: `Nager.Date tidak dapat dihubungi (${err.message})`
+    };
+  }
+
+  if (!res.ok) {
+    console.warn(`  [fallback Nager.Date] HTTP error status ${res.status}`);
+    return {
+      berhasil: false,
+      daftarLibur: [],
+      catatanError: `Nager.Date menjawab dengan status ${res.status}`
+    };
+  }
+
+  try {
+    const daftarLibur = await res.json();
+    return {
+      berhasil: true,
+      daftarLibur: Array.isArray(daftarLibur) ? daftarLibur : [],
+      catatanError: null
+    };
+  } catch (err) {
+    return {
+      berhasil: false,
+      daftarLibur: [],
+      catatanError: 'Respons Nager.Date bukan JSON yang valid'
+    };
+  }
+}
+
+async function statusLayananHariIni() {
+  const tanggal = tanggalHariIniWita();
+  const [tahun, bulan, hari] = tanggal.split('-').map(Number);
+  const objekTanggal = new Date(Date.UTC(tahun, bulan - 1, hari));
+  const hariMinggu = objekTanggal.getUTCDay() === 0;
+
+  const hasilNager = await cekHariLiburNager(tahun);
+  const liburHariIni = hasilNager.daftarLibur.find((h) => h.date === tanggal) || null;
+  const hariLiburNasional = Boolean(liburHariIni);
+  const buka = !hariMinggu && !hariLiburNasional;
+
+  let catatan;
+  if (!hasilNager.berhasil) {
+    catatan = hariMinggu
+      ? `Tutup layanan rutin hari Minggu (Fallback lokal aktif: ${hasilNager.catatanError})`
+      : `Buka layanan berdasarkan jadwal lokal Senin-Sabtu (Fallback aktif: ${hasilNager.catatanError})`;
+  } else if (hariLiburNasional) {
+    catatan = `Tutup layanan karena Libur Nasional: ${liburHariIni.localName} (${liburHariIni.name})`;
+  } else if (hariMinggu) {
+    catatan = 'Tutup layanan rutin hari Minggu';
+  } else {
+    catatan = 'Buka layanan normal Perpusda Sulteng (08.00 - 16.00 WITA)';
+  }
+
+  return {
+    date: tanggal,
+    timezone: 'Asia/Makassar (WITA)',
+    isOpen: buka,
+    isSunday: hariMinggu,
+    isNationalHoliday: hariLiburNasional,
+    holidayName: liburHariIni ? liburHariIni.localName : null,
+    source: hasilNager.berhasil ? 'Nager.Date Public Holiday API' : 'Fallback Kalender Lokal',
+    note: catatan
+  };
+}
+
+async function hitungJatuhTempoKerja(tanggalPinjam) {
+  const [tahunAwal, bulanAwal, hariAwal] = tanggalPinjam.split('-').map(Number);
+  const kandidat = new Date(Date.UTC(tahunAwal, bulanAwal - 1, hariAwal));
+  kandidat.setUTCDate(kandidat.getUTCDate() + 7);
+
+  const petaLiburTahun = new Map();
+  let adaFallbackNager = false;
+  let alasanFallback = '';
+
+  async function ambilLiburTahun(thn) {
+    if (!petaLiburTahun.has(thn)) {
+      const hasil = await cekHariLiburNager(thn);
+      if (!hasil.berhasil) {
+        adaFallbackNager = true;
+        alasanFallback = hasil.catatanError;
+      }
+      petaLiburTahun.set(thn, hasil.daftarLibur);
+    }
+    return petaLiburTahun.get(thn);
+  }
+
+  const alasanGeser = [];
+  let batasIterasi = 30;
+
+  while (batasIterasi > 0) {
+    batasIterasi--;
+    const tglStr = formatTanggalUtc(kandidat);
+    const daftarLibur = await ambilLiburTahun(kandidat.getUTCFullYear());
+    const libur = daftarLibur.find((h) => h.date === tglStr);
+    const adalahMinggu = kandidat.getUTCDay() === 0;
+
+    if (libur) {
+      alasanGeser.push(`${tglStr} (${libur.localName})`);
+      kandidat.setUTCDate(kandidat.getUTCDate() + 1);
+      continue;
+    }
+
+    if (adalahMinggu) {
+      alasanGeser.push(`${tglStr} (Hari Minggu)`);
+      kandidat.setUTCDate(kandidat.getUTCDate() + 1);
+      continue;
+    }
+
+    break;
+  }
+
+  const dueDate = formatTanggalUtc(kandidat);
+  const holidayAdjusted = alasanGeser.length > 0;
+
+  let holidayNote;
+  if (holidayAdjusted && adaFallbackNager) {
+    holidayNote = `Jatuh tempo digeser melewati ${alasanGeser.join(', ')} (Fallback lokal aktif: ${alasanFallback})`;
+  } else if (holidayAdjusted) {
+    holidayNote = `Jatuh tempo digeser otomatis karena melewati: ${alasanGeser.join(', ')}`;
+  } else if (adaFallbackNager) {
+    holidayNote = `Jatuh tempo dihitung dengan kalender lokal tanpa hari Minggu (Fallback aktif: ${alasanFallback})`;
+  } else {
+    holidayNote = 'Jatuh tempo jatuh pada hari layanan Perpusda Sulteng';
+  }
+
+  return {
+    dueDate,
+    holidayAdjusted,
+    holidayNote
+  };
+}
+
+
+// ---------- penerjemah bentuk versi (/v1 vs /v2) ----------
+function bentukBukuV1(buku) {
+  return {
+    id: buku.id,
+    isbn: buku.isbn,
+    title: buku.title,
+    author: buku.author,
+    category: buku.category,
+    stock: buku.availableStock
+  };
+}
+
+// ---------- router ----------
+async function router(req, res) {
+  const url = new URL(req.url, 'http://localhost');
+  const segmen = url.pathname.split('/').filter(Boolean);
+
+  if (segmen[0] !== 'books' || segmen.length > 2) {
+    return kirimError(res, 404, 'Endpoint tidak ditemukan');
+  }
+
+  const daftarBuku = await bacaDataBuku();
+
+  if (segmen.length === 1) {
+    if (req.method !== 'GET') {
+      res.setHeader('Allow', 'GET');
+      return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint /books`);
+    }
+    return kirimJSON(res, 200, daftarBuku.map(bentukBukuV1));
+  }
+
+  const id = Number(segmen[1]);
+  if (!Number.isInteger(id) || id < 1) {
+    return kirimError(res, 400, 'id harus berupa bilangan bulat positif');
+  }
+
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint /books/:id`);
+  }
+
+  const buku = daftarBuku.find((b) => b.id === id);
+  if (!buku) {
+    return kirimError(res, 404, `Buku dengan id ${id} tidak ditemukan`);
+  }
+
+  return kirimJSON(res, 200, bentukBukuV1(buku));
+}
+
+// ---------- server ----------
+const server = http.createServer(async (req, res) => {
+  console.log(`${new Date().toISOString()} ${req.method} ${req.url}`);
+  try {
+    await router(req, res);
+  } catch (err) {
+    console.error(err);
+    kirimError(res, 500, 'Terjadi kesalahan pada server');
+  }
+});
+
+server.listen(PORT, () => {
+  console.log(`Server berjalan di http://localhost:${PORT}`);
+});
+```
+
+### Langkah 3 — Perintah Git Commit & Merge Maira
 ```bash
 git add server.js
 git commit -m "Tambah integrasi Open Library dan Nager.Date dengan timeout serta fallback"
@@ -570,9 +949,9 @@ git push origin main
 # TAHAP 2 — Keamanan & Autentikasi (Andhin)
 
 **Branch:** `feat/keamanan-autentikasi`
-**Tugas Andhin:** Membuat CLI `buat-pengguna.js`, menyiapkan file rahasia lokal (`.env`, `data/kunci-api.json`, `data/pengguna.json`), serta menambahkan helper pembacaan file JSON, `buatError`, `bacaBody`, validasi `x-api-key`, `scryptSync`, JWT `HS256`, `wajibLogin`, `wajibPeran`, dan endpoint `POST /login` di `server.js`.
+Pada tahap ini **Andhin** membuat file `buat-pengguna.js`, membuat file rahasia lokal (`.env` dan `data/kunci-api.json`), serta memperbarui `server.js` untuk menambahkan keamanan `x-api-key`, `scryptSync`, JWT `HS256`, `wajibLogin`, `wajibPeran`, dan `POST /login`.
 
-### 2.1 Perintah Git Awal Andhin
+### Langkah 1 — Clone / Pull Repository & Buat Branch `feat/keamanan-autentikasi`
 ```bash
 git clone https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4.git
 cd project-base-2-api-kelompok-4
@@ -581,7 +960,9 @@ git pull origin main
 git switch -c feat/keamanan-autentikasi
 ```
 
-### 2.2 Buat File `buat-pengguna.js` (Kode Lengkap — Di-commit ke Git)
+### Langkah 2 — Buat File Baru `buat-pengguna.js` (Sejajar dengan `server.js`)
+Buat file baru bernama `buat-pengguna.js` lalu tempelkan seluruh kode berikut:
+
 ```javascript
 const crypto = require('crypto');
 const fs = require('fs');
@@ -641,15 +1022,16 @@ fs.writeFileSync(FILE_PENGGUNA, JSON.stringify(daftarPengguna, null, 2));
 console.log(`Pengguna ${username} (${fullName}) dengan role ${role} berhasil dibuat`);
 ```
 
-### 2.3 Buat File Lokal Rahasia (Tidak Masuk Git karena Ada di `.gitignore`)
+### Langkah 3 — Buat File Lokal `.env`, `data/kunci-api.json`, dan Daftarkan Akun
+*(Catatan: Ketiga file lokal di langkah ini sudah otomatis diabaikan oleh `.gitignore` sehingga tidak akan ikut ke GitHub. Anggota lain juga wajib membuat ketiga file ini di laptopnya saat akan menjalankan server).*
 
-1. **File `.env`**
+1. Buat file **`.env`** (sejajar dengan `server.js`):
 ```env
 PORT=3000
 RAHASIA_TOKEN=kunci-rahasia-perpusda-sulawesi-tengah-2026-aman
 ```
 
-2. **File `data/kunci-api.json`**
+2. Buat file **`data/kunci-api.json`** (di dalam folder `data/`):
 ```json
 [
   { "aplikasi": "Katalog Web Perpusda Sulteng", "kunci": "perpusda-sulteng-web-2026" },
@@ -657,15 +1039,17 @@ RAHASIA_TOKEN=kunci-rahasia-perpusda-sulawesi-tengah-2026-aman
 ]
 ```
 
-3. **Jalankan `buat-pengguna.js` di terminal untuk menghasilkan `data/pengguna.json`:**
+3. Jalankan 2 perintah berikut di terminal untuk membuat **`data/pengguna.json`**:
 ```bash
 node buat-pengguna.js pustakawan1 sulteng2026 admin "Pustakawan Utama Perpusda"
 node buat-pengguna.js F5512520037 kaili2026 member "Moh Akbar Nusantara"
 ```
 
-### 2.4 Kode Lengkap yang Ditambahkan Andhin ke `server.js`
+### Langkah 4 — Perubahan pada `server.js` oleh Andhin (5 Titik Jelas)
 
-1. **Bagian Konfigurasi & Helper Respons di Atas `server.js` (Baris 1–42):**
+#### Titik 1: Ganti Bagian Kepala `server.js` (Konfigurasi & Konstanta)
+* **Hapus** bagian paling atas `server.js` mulai dari baris pertama `const http = require('http');` **sampai tepat di atas** baris `// ---------- helper respons ----------`.
+* **Gantikan** dengan kode berikut:
 ```javascript
 const http = require('http');
 const fs = require('fs/promises');
@@ -694,22 +1078,20 @@ console.log('API Layanan Katalog & Peminjaman Buku — Perpusda Sulteng');
 console.log('Kelompok 4 — Mata Kuliah Rekayasa API (F09252013)');
 console.log('==============================================================');
 
-// ---------- helper respons ----------
-function kirimJSON(res, statusCode, data) {
-  const body = JSON.stringify(data);
-  res.writeHead(statusCode, {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Content-Length': Buffer.byteLength(body)
-  });
-  res.end(body);
-}
-
-function kirimError(res, statusCode, pesan) {
-  kirimJSON(res, statusCode, { error: pesan });
-}
 ```
 
-2. **Bagian Helper Data & Helper Request (`bacaJsonArrayAman`, `buatError`, `bacaBody`):**
+#### Titik 2: Ganti Bagian `// ---------- helper data ----------` dan Tambahkan `buatError` & `bacaBody`
+* **Cari** bagian `// ---------- helper data ----------` yang berisi `bacaDataBuku` lama, sampai baris `// ---------- helper request & waktu ----------`:
+  ```javascript
+  // ---------- helper data ----------
+  async function bacaDataBuku() {
+    const isi = (await fs.readFile(FILE_BUKU, 'utf8')).trim();
+    return isi ? JSON.parse(isi) : [];
+  }
+
+  // ---------- helper request & waktu ----------
+  ```
+* **Gantikan** blok tersebut dengan kode berikut (sehingga `buatError` dan `bacaBody` berada tepat di atas `normalisasiIsbn`):
 ```javascript
 // ---------- helper data ----------
 async function bacaJsonArrayAman(lokasiFile, namaFileLog) {
@@ -780,7 +1162,9 @@ function bacaBody(req) {
 }
 ```
 
-3. **Bagian Fungsi Keamanan Berlapis (`periksaKunciApi`, `bandingkanAman`, `passwordCocok`, `keBase64Url`, `tandaTangan`, `buatToken`, `bacaToken`, `bacaPengguna`, `wajibLogin`, `wajibPeran`):**
+#### Titik 3: Sisipkan Fungsi Keamanan Tepat di Atas `// ---------- integrasi 2 public API dengan resilience ----------`
+* **Cari** baris komentar `// ---------- integrasi 2 public API dengan resilience ----------`.
+* **Tempelkan** kode keamanan berikut **TEPAT DI ATAS** baris `// ---------- integrasi 2 public API dengan resilience ----------`:
 ```javascript
 // ---------- keamanan (Lapis 1: API Key, Lapis 2: JWT, Lapis 3: Role) ----------
 async function periksaKunciApi(req) {
@@ -885,7 +1269,9 @@ function wajibPeran(pengguna, daftarPeranDiizinkan) {
 
 ```
 
-4. **Bagian Handler `tanganiLogin`:**
+#### Titik 4: Sisipkan Handler `tanganiLogin` Tepat di Atas `// ---------- router ----------`
+* **Cari** baris komentar `// ---------- router ----------`.
+* **Tempelkan** kode berikut **TEPAT DI ATAS** baris `// ---------- router ----------`:
 ```javascript
 // ---------- handler REST ----------
 async function tanganiLogin(req, res) {
@@ -921,9 +1307,15 @@ async function tanganiLogin(req, res) {
 }
 ```
 
-5. **Tambahkan pemeriksaan `periksaKunciApi` dan route `/login` di awal `router`, serta penanganan `err.statusCode` di `server`:**
+#### Titik 5: Ganti Bagian `router` (Tambah `periksaKunciApi` & `/login`) dan Blok `catch` pada `server`
+* **Cari** dari baris `// ---------- router ----------` **sampai baris paling bawah file `server.js`**.
+* **Gantikan** dengan kode berikut:
 ```javascript
-// Di awal fungsi router(req, res):
+// ---------- router ----------
+async function router(req, res) {
+  const url = new URL(req.url, 'http://localhost');
+  const segmen = url.pathname.split('/').filter(Boolean);
+
   const aplikasi = await periksaKunciApi(req);
   console.log(`  aplikasi: ${aplikasi.aplikasi || aplikasi.client}`);
 
@@ -931,7 +1323,43 @@ async function tanganiLogin(req, res) {
     return tanganiLogin(req, res);
   }
 
-// Di blok catch http.createServer:
+  if (segmen[0] !== 'books' || segmen.length > 2) {
+    return kirimError(res, 404, 'Endpoint tidak ditemukan');
+  }
+
+  const daftarBuku = await bacaDataBuku();
+
+  if (segmen.length === 1) {
+    if (req.method !== 'GET') {
+      res.setHeader('Allow', 'GET');
+      return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint /books`);
+    }
+    return kirimJSON(res, 200, daftarBuku.map(bentukBukuV1));
+  }
+
+  const id = Number(segmen[1]);
+  if (!Number.isInteger(id) || id < 1) {
+    return kirimError(res, 400, 'id harus berupa bilangan bulat positif');
+  }
+
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint /books/:id`);
+  }
+
+  const buku = daftarBuku.find((b) => b.id === id);
+  if (!buku) {
+    return kirimError(res, 404, `Buku dengan id ${id} tidak ditemukan`);
+  }
+
+  return kirimJSON(res, 200, bentukBukuV1(buku));
+}
+
+// ---------- server ----------
+const server = http.createServer(async (req, res) => {
+  console.log(`${new Date().toISOString()} ${req.method} ${req.url}`);
+  try {
+    await router(req, res);
   } catch (err) {
     if (err.statusCode) {
       return kirimError(res, err.statusCode, err.message);
@@ -939,9 +1367,604 @@ async function tanganiLogin(req, res) {
     console.error(err);
     kirimError(res, 500, 'Terjadi kesalahan pada server');
   }
+});
+
+server.listen(PORT, () => {
+  console.log(`Server berjalan di http://localhost:${PORT}`);
+});
 ```
 
-### 2.5 Perintah Git Commit & Merge Andhin
+### (Alternatif Anti-Bingung Andhin) Kode Utuh `server.js` Hasil Akhir Tahap 2
+Jika Andhin ingin langsung menempel tanpa takut salah baris, cukup salin dan ganti seluruh isi `server.js` dengan kode utuh Tahap 2 berikut:
+
+```javascript
+const http = require('http');
+const fs = require('fs/promises');
+const path = require('path');
+const crypto = require('crypto');
+
+// ---------- konfigurasi & konstanta ----------
+const PORT = Number(process.env.PORT) || 3000;
+const RAHASIA_TOKEN = process.env.RAHASIA_TOKEN;
+const MASA_TOKEN = 3600;
+const TANGGAL_V1_BERAKHIR = '2027-06-30T00:00:00Z';
+const NAMA_INSTITUSI = 'Dinas Perpustakaan dan Kearsipan Provinsi Sulawesi Tengah';
+
+if (!RAHASIA_TOKEN) {
+  console.error('RAHASIA_TOKEN belum diatur. Jalankan: node --watch --env-file=.env server.js');
+  process.exit(1);
+}
+
+const FILE_BUKU = path.join(__dirname, 'data', 'buku.json');
+const FILE_PEMINJAMAN = path.join(__dirname, 'data', 'peminjaman.json');
+const FILE_PENGGUNA = path.join(__dirname, 'data', 'pengguna.json');
+const FILE_KUNCI_API = path.join(__dirname, 'data', 'kunci-api.json');
+
+console.log('==============================================================');
+console.log('API Layanan Katalog & Peminjaman Buku — Perpusda Sulteng');
+console.log('Kelompok 4 — Mata Kuliah Rekayasa API (F09252013)');
+console.log('==============================================================');
+
+
+// ---------- helper respons ----------
+function kirimJSON(res, statusCode, data) {
+  const body = JSON.stringify(data);
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': Buffer.byteLength(body)
+  });
+  res.end(body);
+}
+
+function kirimError(res, statusCode, pesan) {
+  kirimJSON(res, statusCode, { error: pesan });
+}
+
+
+// ---------- helper data ----------
+async function bacaJsonArrayAman(lokasiFile, namaFileLog) {
+  try {
+    const isi = (await fs.readFile(lokasiFile, 'utf8')).trim();
+    if (isi === '') {
+      return [];
+    }
+    const data = JSON.parse(isi);
+    return Array.isArray(data) ? data : [];
+  } catch (err) {
+    if (err.code === 'ENOENT') {
+      console.warn(`  [peringatan] File ${namaFileLog} belum tersedia di folder data/`);
+      return [];
+    }
+    throw err;
+  }
+}
+
+async function bacaDataBuku() {
+  return bacaJsonArrayAman(FILE_BUKU, 'buku.json');
+}
+
+async function simpanDataBuku(data) {
+  await fs.writeFile(FILE_BUKU, JSON.stringify(data, null, 2));
+}
+
+async function bacaDataPeminjaman() {
+  return bacaJsonArrayAman(FILE_PEMINJAMAN, 'peminjaman.json');
+}
+
+async function simpanDataPeminjaman(data) {
+  await fs.writeFile(FILE_PEMINJAMAN, JSON.stringify(data, null, 2));
+}
+
+async function bacaDataPengguna() {
+  return bacaJsonArrayAman(FILE_PENGGUNA, 'pengguna.json');
+}
+
+async function bacaDataKunciApi() {
+  return bacaJsonArrayAman(FILE_KUNCI_API, 'kunci-api.json');
+}
+
+
+// ---------- helper request & waktu ----------
+function buatError(statusCode, pesan) {
+  const err = new Error(pesan);
+  err.statusCode = statusCode;
+  return err;
+}
+
+function bacaBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+    });
+    req.on('end', () => {
+      if (body.trim() === '') return resolve(null);
+      try {
+        resolve(JSON.parse(body));
+      } catch (err) {
+        reject(buatError(400, 'Body request bukan JSON yang valid'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+
+function normalisasiIsbn(isbn) {
+  return String(isbn || '').replace(/[-\s]/g, '').trim().toUpperCase();
+}
+
+function tanggalHariIniWita() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Makassar',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+}
+
+function formatTanggalUtc(objekTanggal) {
+  const tahun = objekTanggal.getUTCFullYear();
+  const bulan = String(objekTanggal.getUTCMonth() + 1).padStart(2, '0');
+  const hari = String(objekTanggal.getUTCDate()).padStart(2, '0');
+  return `${tahun}-${bulan}-${hari}`;
+}
+
+
+// ---------- keamanan (Lapis 1: API Key, Lapis 2: JWT, Lapis 3: Role) ----------
+async function periksaKunciApi(req) {
+  const kunci = req.headers['x-api-key'];
+  if (!kunci) {
+    throw buatError(401, 'API key tidak disertakan. Kirim melalui header x-api-key');
+  }
+
+  const daftarKunci = await bacaDataKunciApi();
+  const pemilik = daftarKunci.find((k) => (k.kunci || k.key) === kunci);
+  if (!pemilik) {
+    throw buatError(401, 'API key tidak dikenal');
+  }
+  return pemilik;
+}
+
+function bandingkanAman(a, b) {
+  const x = Buffer.from(String(a));
+  const y = Buffer.from(String(b));
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+
+function passwordCocok(password, pengguna) {
+  const hash = crypto.scryptSync(password, pengguna.salt, 32).toString('hex');
+  return bandingkanAman(hash, pengguna.passwordHash);
+}
+
+function keBase64Url(data) {
+  return Buffer.from(JSON.stringify(data)).toString('base64url');
+}
+
+function tandaTangan(teks) {
+  return crypto.createHmac('sha256', RAHASIA_TOKEN).update(teks).digest('base64url');
+}
+
+function buatToken(pengguna) {
+  const header = keBase64Url({ alg: 'HS256', typ: 'JWT' });
+  const payload = keBase64Url({
+    sub: String(pengguna.id),
+    username: pengguna.username,
+    fullName: pengguna.fullName || pengguna.username,
+    role: pengguna.role,
+    exp: Math.floor(Date.now() / 1000) + MASA_TOKEN
+  });
+  const ttd = tandaTangan(`${header}.${payload}`);
+  return `${header}.${payload}.${ttd}`;
+}
+
+function bacaToken(token) {
+  const bagian = token.split('.');
+  if (bagian.length !== 3 || bagian.some((b) => b === '')) {
+    throw buatError(401, 'Format token tidak valid');
+  }
+
+  const [header, payload, ttd] = bagian;
+  if (!bandingkanAman(ttd, tandaTangan(`${header}.${payload}`))) {
+    throw buatError(401, 'Tanda tangan token tidak cocok');
+  }
+
+  let isi;
+  try {
+    isi = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+  } catch (err) {
+    throw buatError(401, 'Format payload token tidak valid');
+  }
+
+  if (typeof isi.exp !== 'number' || isi.exp < Math.floor(Date.now() / 1000)) {
+    throw buatError(401, 'Token sudah kedaluwarsa, silakan login kembali');
+  }
+  return isi;
+}
+
+function bacaPengguna(req) {
+  const nilai = req.headers['authorization'];
+  if (!nilai) {
+    return null;
+  }
+  if (!nilai.startsWith('Bearer ')) {
+    throw buatError(401, 'Format header Authorization harus berupa Bearer <token>');
+  }
+  const token = nilai.slice(7).trim();
+  if (!token) {
+    throw buatError(401, 'Token Bearer tidak boleh kosong');
+  }
+  return bacaToken(token);
+}
+
+function wajibLogin(pengguna) {
+  if (!pengguna) {
+    throw buatError(401, 'Anda belum login. Kirim token melalui header Authorization');
+  }
+  return pengguna;
+}
+
+function wajibPeran(pengguna, daftarPeranDiizinkan) {
+  wajibLogin(pengguna);
+  if (!daftarPeranDiizinkan.includes(pengguna.role)) {
+    throw buatError(403, `Role ${pengguna.role} tidak berhak melakukan tindakan ini`);
+  }
+  return pengguna;
+}
+
+
+// ---------- integrasi 2 public API dengan resilience ----------
+async function ambilMetadataOpenLibrary(isbn) {
+  const isbnBersih = normalisasiIsbn(isbn);
+  const url = `https://openlibrary.org/api/books?bibkeys=ISBN:${encodeURIComponent(isbnBersih)}&format=json&jscmd=data`;
+
+  console.log(`  memanggil Open Library untuk ISBN: ${isbnBersih}`);
+
+  let res;
+  try {
+    res = await fetch(url, { signal: AbortSignal.timeout(4000) });
+  } catch (err) {
+    console.warn(`  [fallback Open Library] Network/timeout error: ${err.message}`);
+    return {
+      source: 'Open Library (Fallback)',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: `Fallback aktif: Open Library tidak dapat dihubungi (${err.message}). Menampilkan data katalog lokal Perpusda Sulteng`
+    };
+  }
+
+  if (!res.ok) {
+    console.warn(`  [fallback Open Library] HTTP error status ${res.status}`);
+    return {
+      source: 'Open Library (Fallback)',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: `Fallback aktif: Open Library menjawab dengan status ${res.status}. Menampilkan data katalog lokal Perpusda Sulteng`
+    };
+  }
+
+  let data;
+  try {
+    data = await res.json();
+  } catch (err) {
+    return {
+      source: 'Open Library (Fallback)',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: 'Fallback aktif: respons Open Library bukan JSON yang valid'
+    };
+  }
+
+  const kunci = `ISBN:${isbnBersih}`;
+  const info = data && data[kunci] ? data[kunci] : null;
+  if (!info) {
+    return {
+      source: 'Open Library',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: 'ISBN belum terdaftar pada katalog publik Open Library (menggunakan metadata lokal Perpusda Sulteng)'
+    };
+  }
+
+  const daftarPenulis = Array.isArray(info.authors)
+    ? info.authors.map((a) => a.name).filter(Boolean)
+    : [];
+  const penerbit = Array.isArray(info.publishers) && info.publishers.length > 0
+    ? info.publishers.map((p) => p.name).filter(Boolean).join(', ')
+    : null;
+
+  return {
+    source: 'Open Library',
+    found: true,
+    isbn: isbnBersih,
+    title: info.title || null,
+    authors: daftarPenulis,
+    publisher: penerbit,
+    publishDate: info.publish_date || null,
+    numberOfPages: typeof info.number_of_pages === 'number' ? info.number_of_pages : null,
+    infoUrl: info.url || null,
+    note: 'Metadata bibliografi berhasil diperkaya dari Open Library'
+  };
+}
+
+async function cekHariLiburNager(tahun) {
+  const url = `https://date.nager.at/api/v3/PublicHolidays/${tahun}/ID`;
+  console.log(`  memanggil Nager.Date untuk kalender libur tahun: ${tahun}`);
+
+  let res;
+  try {
+    res = await fetch(url, { signal: AbortSignal.timeout(4000) });
+  } catch (err) {
+    console.warn(`  [fallback Nager.Date] Network/timeout error: ${err.message}`);
+    return {
+      berhasil: false,
+      daftarLibur: [],
+      catatanError: `Nager.Date tidak dapat dihubungi (${err.message})`
+    };
+  }
+
+  if (!res.ok) {
+    console.warn(`  [fallback Nager.Date] HTTP error status ${res.status}`);
+    return {
+      berhasil: false,
+      daftarLibur: [],
+      catatanError: `Nager.Date menjawab dengan status ${res.status}`
+    };
+  }
+
+  try {
+    const daftarLibur = await res.json();
+    return {
+      berhasil: true,
+      daftarLibur: Array.isArray(daftarLibur) ? daftarLibur : [],
+      catatanError: null
+    };
+  } catch (err) {
+    return {
+      berhasil: false,
+      daftarLibur: [],
+      catatanError: 'Respons Nager.Date bukan JSON yang valid'
+    };
+  }
+}
+
+async function statusLayananHariIni() {
+  const tanggal = tanggalHariIniWita();
+  const [tahun, bulan, hari] = tanggal.split('-').map(Number);
+  const objekTanggal = new Date(Date.UTC(tahun, bulan - 1, hari));
+  const hariMinggu = objekTanggal.getUTCDay() === 0;
+
+  const hasilNager = await cekHariLiburNager(tahun);
+  const liburHariIni = hasilNager.daftarLibur.find((h) => h.date === tanggal) || null;
+  const hariLiburNasional = Boolean(liburHariIni);
+  const buka = !hariMinggu && !hariLiburNasional;
+
+  let catatan;
+  if (!hasilNager.berhasil) {
+    catatan = hariMinggu
+      ? `Tutup layanan rutin hari Minggu (Fallback lokal aktif: ${hasilNager.catatanError})`
+      : `Buka layanan berdasarkan jadwal lokal Senin-Sabtu (Fallback aktif: ${hasilNager.catatanError})`;
+  } else if (hariLiburNasional) {
+    catatan = `Tutup layanan karena Libur Nasional: ${liburHariIni.localName} (${liburHariIni.name})`;
+  } else if (hariMinggu) {
+    catatan = 'Tutup layanan rutin hari Minggu';
+  } else {
+    catatan = 'Buka layanan normal Perpusda Sulteng (08.00 - 16.00 WITA)';
+  }
+
+  return {
+    date: tanggal,
+    timezone: 'Asia/Makassar (WITA)',
+    isOpen: buka,
+    isSunday: hariMinggu,
+    isNationalHoliday: hariLiburNasional,
+    holidayName: liburHariIni ? liburHariIni.localName : null,
+    source: hasilNager.berhasil ? 'Nager.Date Public Holiday API' : 'Fallback Kalender Lokal',
+    note: catatan
+  };
+}
+
+async function hitungJatuhTempoKerja(tanggalPinjam) {
+  const [tahunAwal, bulanAwal, hariAwal] = tanggalPinjam.split('-').map(Number);
+  const kandidat = new Date(Date.UTC(tahunAwal, bulanAwal - 1, hariAwal));
+  kandidat.setUTCDate(kandidat.getUTCDate() + 7);
+
+  const petaLiburTahun = new Map();
+  let adaFallbackNager = false;
+  let alasanFallback = '';
+
+  async function ambilLiburTahun(thn) {
+    if (!petaLiburTahun.has(thn)) {
+      const hasil = await cekHariLiburNager(thn);
+      if (!hasil.berhasil) {
+        adaFallbackNager = true;
+        alasanFallback = hasil.catatanError;
+      }
+      petaLiburTahun.set(thn, hasil.daftarLibur);
+    }
+    return petaLiburTahun.get(thn);
+  }
+
+  const alasanGeser = [];
+  let batasIterasi = 30;
+
+  while (batasIterasi > 0) {
+    batasIterasi--;
+    const tglStr = formatTanggalUtc(kandidat);
+    const daftarLibur = await ambilLiburTahun(kandidat.getUTCFullYear());
+    const libur = daftarLibur.find((h) => h.date === tglStr);
+    const adalahMinggu = kandidat.getUTCDay() === 0;
+
+    if (libur) {
+      alasanGeser.push(`${tglStr} (${libur.localName})`);
+      kandidat.setUTCDate(kandidat.getUTCDate() + 1);
+      continue;
+    }
+
+    if (adalahMinggu) {
+      alasanGeser.push(`${tglStr} (Hari Minggu)`);
+      kandidat.setUTCDate(kandidat.getUTCDate() + 1);
+      continue;
+    }
+
+    break;
+  }
+
+  const dueDate = formatTanggalUtc(kandidat);
+  const holidayAdjusted = alasanGeser.length > 0;
+
+  let holidayNote;
+  if (holidayAdjusted && adaFallbackNager) {
+    holidayNote = `Jatuh tempo digeser melewati ${alasanGeser.join(', ')} (Fallback lokal aktif: ${alasanFallback})`;
+  } else if (holidayAdjusted) {
+    holidayNote = `Jatuh tempo digeser otomatis karena melewati: ${alasanGeser.join(', ')}`;
+  } else if (adaFallbackNager) {
+    holidayNote = `Jatuh tempo dihitung dengan kalender lokal tanpa hari Minggu (Fallback aktif: ${alasanFallback})`;
+  } else {
+    holidayNote = 'Jatuh tempo jatuh pada hari layanan Perpusda Sulteng';
+  }
+
+  return {
+    dueDate,
+    holidayAdjusted,
+    holidayNote
+  };
+}
+
+
+// ---------- penerjemah bentuk versi (/v1 vs /v2) ----------
+function bentukBukuV1(buku) {
+  return {
+    id: buku.id,
+    isbn: buku.isbn,
+    title: buku.title,
+    author: buku.author,
+    category: buku.category,
+    stock: buku.availableStock
+  };
+}
+
+// ---------- handler REST ----------
+async function tanganiLogin(req, res) {
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
+    return kirimError(res, 405, 'Endpoint /login hanya menerima method POST');
+  }
+
+  const input = await bacaBody(req);
+  const lengkap = input !== null
+    && typeof input === 'object'
+    && !Array.isArray(input)
+    && typeof input.username === 'string'
+    && input.username.trim() !== ''
+    && typeof input.password === 'string'
+    && input.password !== '';
+
+  if (!lengkap) {
+    return kirimError(res, 400, 'Body harus memuat username dan password');
+  }
+
+  const daftarPengguna = await bacaDataPengguna();
+  const pengguna = daftarPengguna.find((u) => u.username === input.username.trim());
+  if (!pengguna || !passwordCocok(input.password, pengguna)) {
+    return kirimError(res, 401, 'Username atau password salah');
+  }
+
+  kirimJSON(res, 200, {
+    token: buatToken(pengguna),
+    tokenType: 'Bearer',
+    expiresIn: MASA_TOKEN
+  });
+}
+
+// ---------- router ----------
+async function router(req, res) {
+  const url = new URL(req.url, 'http://localhost');
+  const segmen = url.pathname.split('/').filter(Boolean);
+
+  const aplikasi = await periksaKunciApi(req);
+  console.log(`  aplikasi: ${aplikasi.aplikasi || aplikasi.client}`);
+
+  if (segmen[0] === 'login' && segmen.length === 1) {
+    return tanganiLogin(req, res);
+  }
+
+  if (segmen[0] !== 'books' || segmen.length > 2) {
+    return kirimError(res, 404, 'Endpoint tidak ditemukan');
+  }
+
+  const daftarBuku = await bacaDataBuku();
+
+  if (segmen.length === 1) {
+    if (req.method !== 'GET') {
+      res.setHeader('Allow', 'GET');
+      return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint /books`);
+    }
+    return kirimJSON(res, 200, daftarBuku.map(bentukBukuV1));
+  }
+
+  const id = Number(segmen[1]);
+  if (!Number.isInteger(id) || id < 1) {
+    return kirimError(res, 400, 'id harus berupa bilangan bulat positif');
+  }
+
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint /books/:id`);
+  }
+
+  const buku = daftarBuku.find((b) => b.id === id);
+  if (!buku) {
+    return kirimError(res, 404, `Buku dengan id ${id} tidak ditemukan`);
+  }
+
+  return kirimJSON(res, 200, bentukBukuV1(buku));
+}
+
+// ---------- server ----------
+const server = http.createServer(async (req, res) => {
+  console.log(`${new Date().toISOString()} ${req.method} ${req.url}`);
+  try {
+    await router(req, res);
+  } catch (err) {
+    if (err.statusCode) {
+      return kirimError(res, err.statusCode, err.message);
+    }
+    console.error(err);
+    kirimError(res, 500, 'Terjadi kesalahan pada server');
+  }
+});
+
+server.listen(PORT, () => {
+  console.log(`Server berjalan di http://localhost:${PORT}`);
+});
+```
+
+### Langkah 5 — Perintah Git Commit & Merge Andhin
 ```bash
 git status
 git add buat-pengguna.js server.js
@@ -958,31 +1981,35 @@ git push origin main
 # TAHAP 3 — REST `/v2` Berelasi & Deprecation `/v1` (Akbar)
 
 **Branch:** `feat/rest-versioning`
-**Tugas Akbar:** Menambahkan penerjemah bentuk data `bentukBukuV1` & `bentukBukuV2`, logika bisnis buku (`siapkanDataBukuBersih`, `tambahDataBuku`, `ubahDataBuku`, `hapusDataBuku`), logika bisnis peminjaman (`tambahDataPeminjaman`, `kembalikanDataPeminjaman`, `hapusDataPeminjaman`, `saringKoleksiBuku`), seluruh handler REST `/v1/books`, `/v2/books`, dan `/v2/loans`, serta `router` berversi lengkap dengan header `Sunset`.
+Pada tahap ini **Akbar** menambahkan `bentukBukuV2`, logika bisnis buku & peminjaman, seluruh handler REST `/v1/books`, `/v2/books`, dan `/v2/loans`, serta memperbarui `router` agar mendukung versioning `/v1` (dengan header `Sunset`) dan `/v2`.
 
-### 3.1 Perintah Git Awal Akbar (Tahap 3)
+### Langkah 1 — Tarik Update `main` & Buat Branch `feat/rest-versioning`
 ```bash
 git checkout main
 git pull origin main
 git switch -c feat/rest-versioning
 ```
 
-### 3.2 Kode Lengkap yang Ditambahkan Akbar ke `server.js`
+### Langkah 2 — Perubahan pada `server.js` oleh Akbar (3 Titik Jelas)
 
-1. **Bagian Penerjemah Versi (`bentukBukuV1` dan `bentukBukuV2`):**
+#### Titik 1: Sisipkan `bentukBukuV2` serta Logika Bisnis Buku & Peminjaman
+* **Cari** fungsi `bentukBukuV1(buku)` dan baris komentar `// ---------- handler REST ----------` yang berada tepat di bawahnya:
+  ```javascript
+  function bentukBukuV1(buku) {
+    return {
+      id: buku.id,
+      isbn: buku.isbn,
+      title: buku.title,
+      author: buku.author,
+      category: buku.category,
+      stock: buku.availableStock
+    };
+  }
+
+  // ---------- handler REST ----------
+  ```
+* **Tempelkan** kode berikut **TEPAT DI BAWAH kurung kurawal penutup `bentukBukuV1`** (yakni **TEPAT DI ATAS** baris `// ---------- handler REST ----------`):
 ```javascript
-// ---------- penerjemah bentuk versi (/v1 vs /v2) ----------
-function bentukBukuV1(buku) {
-  return {
-    id: buku.id,
-    isbn: buku.isbn,
-    title: buku.title,
-    author: buku.author,
-    category: buku.category,
-    stock: buku.availableStock
-  };
-}
-
 async function bentukBukuV2(buku) {
   const externalMetadata = await ambilMetadataOpenLibrary(buku.isbn);
   return {
@@ -1000,10 +2027,7 @@ async function bentukBukuV2(buku) {
   };
 }
 
-```
 
-2. **Bagian Logika Bisnis Buku:**
-```javascript
 // ---------- logika bisnis buku ----------
 async function siapkanDataBukuBersih(input, bukuLama = null) {
   if (input === null || typeof input !== 'object' || Array.isArray(input)) {
@@ -1138,10 +2162,7 @@ async function hapusDataBuku(id) {
   await simpanDataBuku(daftarBuku);
 }
 
-```
 
-3. **Bagian Logika Bisnis Peminjaman & Penyaringan Koleksi Buku:**
-```javascript
 // ---------- logika bisnis peminjaman ----------
 async function tambahDataPeminjaman(input, pengguna) {
   if (input === null || typeof input !== 'object' || Array.isArray(input)) {
@@ -1277,7 +2298,19 @@ function saringKoleksiBuku(daftarBuku, { title, isbn, category }) {
 
 ```
 
-4. **Bagian Seluruh Handler REST `v1` dan `v2` (di bawah `tanganiLogin`):**
+#### Titik 2: Sisipkan Seluruh Handler REST `v1` dan `v2`
+* **Cari** akhir fungsi `tanganiLogin(req, res)` dan baris komentar `// ---------- router ----------` yang berada tepat di bawahnya:
+  ```javascript
+    kirimJSON(res, 200, {
+      token: buatToken(pengguna),
+      tokenType: 'Bearer',
+      expiresIn: MASA_TOKEN
+    });
+  }
+
+  // ---------- router ----------
+  ```
+* **Tempelkan** kode berikut **TEPAT DI BAWAH kurung kurawal penutup `tanganiLogin`** (yakni **TEPAT DI ATAS** baris `// ---------- router ----------`):
 ```javascript
 async function tanganiBukuV1(req, res, url, alamat) {
   if (alamat.length === 1) {
@@ -1430,7 +2463,9 @@ async function hapusPeminjamanV2(req, res, id) {
 
 ```
 
-5. **Bagian `router` dan `server`:**
+#### Titik 3: Ganti Fungsi `router` dengan Router Berversi `/v1` & `/v2`
+* **Hapus** fungsi `router` yang lama, mulai dari baris `// ---------- router ----------` **sampai tepat di atas** baris `// ---------- server ----------`.
+* **Gantikan** dengan kode `router` berikut:
 ```javascript
 // ---------- router ----------
 async function router(req, res) {
@@ -1442,10 +2477,6 @@ async function router(req, res) {
 
   if (segmen[0] === 'login' && segmen.length === 1) {
     return tanganiLogin(req, res);
-  }
-
-  if (segmen[0] === 'graphql' && segmen.length === 1) {
-    return tanganiGraphQL(req, res);
   }
 
   // Seluruh endpoint REST wajib diawali versi /v1 atau /v2
@@ -1533,6 +2564,1070 @@ async function router(req, res) {
   return kirimError(res, 404, 'Endpoint tidak ditemukan');
 }
 
+```
+
+### (Alternatif Anti-Bingung Akbar) Kode Utuh `server.js` Hasil Akhir Tahap 3
+Atau langsung salin dan ganti seluruh isi `server.js` dengan kode utuh Tahap 3 berikut:
+
+```javascript
+const http = require('http');
+const fs = require('fs/promises');
+const path = require('path');
+const crypto = require('crypto');
+
+// ---------- konfigurasi & konstanta ----------
+const PORT = Number(process.env.PORT) || 3000;
+const RAHASIA_TOKEN = process.env.RAHASIA_TOKEN;
+const MASA_TOKEN = 3600;
+const TANGGAL_V1_BERAKHIR = '2027-06-30T00:00:00Z';
+const NAMA_INSTITUSI = 'Dinas Perpustakaan dan Kearsipan Provinsi Sulawesi Tengah';
+
+if (!RAHASIA_TOKEN) {
+  console.error('RAHASIA_TOKEN belum diatur. Jalankan: node --watch --env-file=.env server.js');
+  process.exit(1);
+}
+
+const FILE_BUKU = path.join(__dirname, 'data', 'buku.json');
+const FILE_PEMINJAMAN = path.join(__dirname, 'data', 'peminjaman.json');
+const FILE_PENGGUNA = path.join(__dirname, 'data', 'pengguna.json');
+const FILE_KUNCI_API = path.join(__dirname, 'data', 'kunci-api.json');
+
+console.log('==============================================================');
+console.log('API Layanan Katalog & Peminjaman Buku — Perpusda Sulteng');
+console.log('Kelompok 4 — Mata Kuliah Rekayasa API (F09252013)');
+console.log('==============================================================');
+
+
+// ---------- helper respons ----------
+function kirimJSON(res, statusCode, data) {
+  const body = JSON.stringify(data);
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': Buffer.byteLength(body)
+  });
+  res.end(body);
+}
+
+function kirimError(res, statusCode, pesan) {
+  kirimJSON(res, statusCode, { error: pesan });
+}
+
+
+// ---------- helper data ----------
+async function bacaJsonArrayAman(lokasiFile, namaFileLog) {
+  try {
+    const isi = (await fs.readFile(lokasiFile, 'utf8')).trim();
+    if (isi === '') {
+      return [];
+    }
+    const data = JSON.parse(isi);
+    return Array.isArray(data) ? data : [];
+  } catch (err) {
+    if (err.code === 'ENOENT') {
+      console.warn(`  [peringatan] File ${namaFileLog} belum tersedia di folder data/`);
+      return [];
+    }
+    throw err;
+  }
+}
+
+async function bacaDataBuku() {
+  return bacaJsonArrayAman(FILE_BUKU, 'buku.json');
+}
+
+async function simpanDataBuku(data) {
+  await fs.writeFile(FILE_BUKU, JSON.stringify(data, null, 2));
+}
+
+async function bacaDataPeminjaman() {
+  return bacaJsonArrayAman(FILE_PEMINJAMAN, 'peminjaman.json');
+}
+
+async function simpanDataPeminjaman(data) {
+  await fs.writeFile(FILE_PEMINJAMAN, JSON.stringify(data, null, 2));
+}
+
+async function bacaDataPengguna() {
+  return bacaJsonArrayAman(FILE_PENGGUNA, 'pengguna.json');
+}
+
+async function bacaDataKunciApi() {
+  return bacaJsonArrayAman(FILE_KUNCI_API, 'kunci-api.json');
+}
+
+
+// ---------- helper request & waktu ----------
+function buatError(statusCode, pesan) {
+  const err = new Error(pesan);
+  err.statusCode = statusCode;
+  return err;
+}
+
+function bacaBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+    });
+    req.on('end', () => {
+      if (body.trim() === '') return resolve(null);
+      try {
+        resolve(JSON.parse(body));
+      } catch (err) {
+        reject(buatError(400, 'Body request bukan JSON yang valid'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+
+function normalisasiIsbn(isbn) {
+  return String(isbn || '').replace(/[-\s]/g, '').trim().toUpperCase();
+}
+
+function tanggalHariIniWita() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Makassar',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+}
+
+function formatTanggalUtc(objekTanggal) {
+  const tahun = objekTanggal.getUTCFullYear();
+  const bulan = String(objekTanggal.getUTCMonth() + 1).padStart(2, '0');
+  const hari = String(objekTanggal.getUTCDate()).padStart(2, '0');
+  return `${tahun}-${bulan}-${hari}`;
+}
+
+
+// ---------- keamanan (Lapis 1: API Key, Lapis 2: JWT, Lapis 3: Role) ----------
+async function periksaKunciApi(req) {
+  const kunci = req.headers['x-api-key'];
+  if (!kunci) {
+    throw buatError(401, 'API key tidak disertakan. Kirim melalui header x-api-key');
+  }
+
+  const daftarKunci = await bacaDataKunciApi();
+  const pemilik = daftarKunci.find((k) => (k.kunci || k.key) === kunci);
+  if (!pemilik) {
+    throw buatError(401, 'API key tidak dikenal');
+  }
+  return pemilik;
+}
+
+function bandingkanAman(a, b) {
+  const x = Buffer.from(String(a));
+  const y = Buffer.from(String(b));
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+
+function passwordCocok(password, pengguna) {
+  const hash = crypto.scryptSync(password, pengguna.salt, 32).toString('hex');
+  return bandingkanAman(hash, pengguna.passwordHash);
+}
+
+function keBase64Url(data) {
+  return Buffer.from(JSON.stringify(data)).toString('base64url');
+}
+
+function tandaTangan(teks) {
+  return crypto.createHmac('sha256', RAHASIA_TOKEN).update(teks).digest('base64url');
+}
+
+function buatToken(pengguna) {
+  const header = keBase64Url({ alg: 'HS256', typ: 'JWT' });
+  const payload = keBase64Url({
+    sub: String(pengguna.id),
+    username: pengguna.username,
+    fullName: pengguna.fullName || pengguna.username,
+    role: pengguna.role,
+    exp: Math.floor(Date.now() / 1000) + MASA_TOKEN
+  });
+  const ttd = tandaTangan(`${header}.${payload}`);
+  return `${header}.${payload}.${ttd}`;
+}
+
+function bacaToken(token) {
+  const bagian = token.split('.');
+  if (bagian.length !== 3 || bagian.some((b) => b === '')) {
+    throw buatError(401, 'Format token tidak valid');
+  }
+
+  const [header, payload, ttd] = bagian;
+  if (!bandingkanAman(ttd, tandaTangan(`${header}.${payload}`))) {
+    throw buatError(401, 'Tanda tangan token tidak cocok');
+  }
+
+  let isi;
+  try {
+    isi = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+  } catch (err) {
+    throw buatError(401, 'Format payload token tidak valid');
+  }
+
+  if (typeof isi.exp !== 'number' || isi.exp < Math.floor(Date.now() / 1000)) {
+    throw buatError(401, 'Token sudah kedaluwarsa, silakan login kembali');
+  }
+  return isi;
+}
+
+function bacaPengguna(req) {
+  const nilai = req.headers['authorization'];
+  if (!nilai) {
+    return null;
+  }
+  if (!nilai.startsWith('Bearer ')) {
+    throw buatError(401, 'Format header Authorization harus berupa Bearer <token>');
+  }
+  const token = nilai.slice(7).trim();
+  if (!token) {
+    throw buatError(401, 'Token Bearer tidak boleh kosong');
+  }
+  return bacaToken(token);
+}
+
+function wajibLogin(pengguna) {
+  if (!pengguna) {
+    throw buatError(401, 'Anda belum login. Kirim token melalui header Authorization');
+  }
+  return pengguna;
+}
+
+function wajibPeran(pengguna, daftarPeranDiizinkan) {
+  wajibLogin(pengguna);
+  if (!daftarPeranDiizinkan.includes(pengguna.role)) {
+    throw buatError(403, `Role ${pengguna.role} tidak berhak melakukan tindakan ini`);
+  }
+  return pengguna;
+}
+
+
+// ---------- integrasi 2 public API dengan resilience ----------
+async function ambilMetadataOpenLibrary(isbn) {
+  const isbnBersih = normalisasiIsbn(isbn);
+  const url = `https://openlibrary.org/api/books?bibkeys=ISBN:${encodeURIComponent(isbnBersih)}&format=json&jscmd=data`;
+
+  console.log(`  memanggil Open Library untuk ISBN: ${isbnBersih}`);
+
+  let res;
+  try {
+    res = await fetch(url, { signal: AbortSignal.timeout(4000) });
+  } catch (err) {
+    console.warn(`  [fallback Open Library] Network/timeout error: ${err.message}`);
+    return {
+      source: 'Open Library (Fallback)',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: `Fallback aktif: Open Library tidak dapat dihubungi (${err.message}). Menampilkan data katalog lokal Perpusda Sulteng`
+    };
+  }
+
+  if (!res.ok) {
+    console.warn(`  [fallback Open Library] HTTP error status ${res.status}`);
+    return {
+      source: 'Open Library (Fallback)',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: `Fallback aktif: Open Library menjawab dengan status ${res.status}. Menampilkan data katalog lokal Perpusda Sulteng`
+    };
+  }
+
+  let data;
+  try {
+    data = await res.json();
+  } catch (err) {
+    return {
+      source: 'Open Library (Fallback)',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: 'Fallback aktif: respons Open Library bukan JSON yang valid'
+    };
+  }
+
+  const kunci = `ISBN:${isbnBersih}`;
+  const info = data && data[kunci] ? data[kunci] : null;
+  if (!info) {
+    return {
+      source: 'Open Library',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: 'ISBN belum terdaftar pada katalog publik Open Library (menggunakan metadata lokal Perpusda Sulteng)'
+    };
+  }
+
+  const daftarPenulis = Array.isArray(info.authors)
+    ? info.authors.map((a) => a.name).filter(Boolean)
+    : [];
+  const penerbit = Array.isArray(info.publishers) && info.publishers.length > 0
+    ? info.publishers.map((p) => p.name).filter(Boolean).join(', ')
+    : null;
+
+  return {
+    source: 'Open Library',
+    found: true,
+    isbn: isbnBersih,
+    title: info.title || null,
+    authors: daftarPenulis,
+    publisher: penerbit,
+    publishDate: info.publish_date || null,
+    numberOfPages: typeof info.number_of_pages === 'number' ? info.number_of_pages : null,
+    infoUrl: info.url || null,
+    note: 'Metadata bibliografi berhasil diperkaya dari Open Library'
+  };
+}
+
+async function cekHariLiburNager(tahun) {
+  const url = `https://date.nager.at/api/v3/PublicHolidays/${tahun}/ID`;
+  console.log(`  memanggil Nager.Date untuk kalender libur tahun: ${tahun}`);
+
+  let res;
+  try {
+    res = await fetch(url, { signal: AbortSignal.timeout(4000) });
+  } catch (err) {
+    console.warn(`  [fallback Nager.Date] Network/timeout error: ${err.message}`);
+    return {
+      berhasil: false,
+      daftarLibur: [],
+      catatanError: `Nager.Date tidak dapat dihubungi (${err.message})`
+    };
+  }
+
+  if (!res.ok) {
+    console.warn(`  [fallback Nager.Date] HTTP error status ${res.status}`);
+    return {
+      berhasil: false,
+      daftarLibur: [],
+      catatanError: `Nager.Date menjawab dengan status ${res.status}`
+    };
+  }
+
+  try {
+    const daftarLibur = await res.json();
+    return {
+      berhasil: true,
+      daftarLibur: Array.isArray(daftarLibur) ? daftarLibur : [],
+      catatanError: null
+    };
+  } catch (err) {
+    return {
+      berhasil: false,
+      daftarLibur: [],
+      catatanError: 'Respons Nager.Date bukan JSON yang valid'
+    };
+  }
+}
+
+async function statusLayananHariIni() {
+  const tanggal = tanggalHariIniWita();
+  const [tahun, bulan, hari] = tanggal.split('-').map(Number);
+  const objekTanggal = new Date(Date.UTC(tahun, bulan - 1, hari));
+  const hariMinggu = objekTanggal.getUTCDay() === 0;
+
+  const hasilNager = await cekHariLiburNager(tahun);
+  const liburHariIni = hasilNager.daftarLibur.find((h) => h.date === tanggal) || null;
+  const hariLiburNasional = Boolean(liburHariIni);
+  const buka = !hariMinggu && !hariLiburNasional;
+
+  let catatan;
+  if (!hasilNager.berhasil) {
+    catatan = hariMinggu
+      ? `Tutup layanan rutin hari Minggu (Fallback lokal aktif: ${hasilNager.catatanError})`
+      : `Buka layanan berdasarkan jadwal lokal Senin-Sabtu (Fallback aktif: ${hasilNager.catatanError})`;
+  } else if (hariLiburNasional) {
+    catatan = `Tutup layanan karena Libur Nasional: ${liburHariIni.localName} (${liburHariIni.name})`;
+  } else if (hariMinggu) {
+    catatan = 'Tutup layanan rutin hari Minggu';
+  } else {
+    catatan = 'Buka layanan normal Perpusda Sulteng (08.00 - 16.00 WITA)';
+  }
+
+  return {
+    date: tanggal,
+    timezone: 'Asia/Makassar (WITA)',
+    isOpen: buka,
+    isSunday: hariMinggu,
+    isNationalHoliday: hariLiburNasional,
+    holidayName: liburHariIni ? liburHariIni.localName : null,
+    source: hasilNager.berhasil ? 'Nager.Date Public Holiday API' : 'Fallback Kalender Lokal',
+    note: catatan
+  };
+}
+
+async function hitungJatuhTempoKerja(tanggalPinjam) {
+  const [tahunAwal, bulanAwal, hariAwal] = tanggalPinjam.split('-').map(Number);
+  const kandidat = new Date(Date.UTC(tahunAwal, bulanAwal - 1, hariAwal));
+  kandidat.setUTCDate(kandidat.getUTCDate() + 7);
+
+  const petaLiburTahun = new Map();
+  let adaFallbackNager = false;
+  let alasanFallback = '';
+
+  async function ambilLiburTahun(thn) {
+    if (!petaLiburTahun.has(thn)) {
+      const hasil = await cekHariLiburNager(thn);
+      if (!hasil.berhasil) {
+        adaFallbackNager = true;
+        alasanFallback = hasil.catatanError;
+      }
+      petaLiburTahun.set(thn, hasil.daftarLibur);
+    }
+    return petaLiburTahun.get(thn);
+  }
+
+  const alasanGeser = [];
+  let batasIterasi = 30;
+
+  while (batasIterasi > 0) {
+    batasIterasi--;
+    const tglStr = formatTanggalUtc(kandidat);
+    const daftarLibur = await ambilLiburTahun(kandidat.getUTCFullYear());
+    const libur = daftarLibur.find((h) => h.date === tglStr);
+    const adalahMinggu = kandidat.getUTCDay() === 0;
+
+    if (libur) {
+      alasanGeser.push(`${tglStr} (${libur.localName})`);
+      kandidat.setUTCDate(kandidat.getUTCDate() + 1);
+      continue;
+    }
+
+    if (adalahMinggu) {
+      alasanGeser.push(`${tglStr} (Hari Minggu)`);
+      kandidat.setUTCDate(kandidat.getUTCDate() + 1);
+      continue;
+    }
+
+    break;
+  }
+
+  const dueDate = formatTanggalUtc(kandidat);
+  const holidayAdjusted = alasanGeser.length > 0;
+
+  let holidayNote;
+  if (holidayAdjusted && adaFallbackNager) {
+    holidayNote = `Jatuh tempo digeser melewati ${alasanGeser.join(', ')} (Fallback lokal aktif: ${alasanFallback})`;
+  } else if (holidayAdjusted) {
+    holidayNote = `Jatuh tempo digeser otomatis karena melewati: ${alasanGeser.join(', ')}`;
+  } else if (adaFallbackNager) {
+    holidayNote = `Jatuh tempo dihitung dengan kalender lokal tanpa hari Minggu (Fallback aktif: ${alasanFallback})`;
+  } else {
+    holidayNote = 'Jatuh tempo jatuh pada hari layanan Perpusda Sulteng';
+  }
+
+  return {
+    dueDate,
+    holidayAdjusted,
+    holidayNote
+  };
+}
+
+
+// ---------- penerjemah bentuk versi (/v1 vs /v2) ----------
+function bentukBukuV1(buku) {
+  return {
+    id: buku.id,
+    isbn: buku.isbn,
+    title: buku.title,
+    author: buku.author,
+    category: buku.category,
+    stock: buku.availableStock
+  };
+}
+
+async function bentukBukuV2(buku) {
+  const externalMetadata = await ambilMetadataOpenLibrary(buku.isbn);
+  return {
+    id: buku.id,
+    isbn: buku.isbn,
+    title: buku.title,
+    author: buku.author,
+    category: buku.category,
+    inventory: {
+      shelf: buku.shelf,
+      totalStock: buku.totalStock,
+      availableStock: buku.availableStock
+    },
+    externalMetadata: externalMetadata
+  };
+}
+
+
+// ---------- logika bisnis buku ----------
+async function siapkanDataBukuBersih(input, bukuLama = null) {
+  if (input === null || typeof input !== 'object' || Array.isArray(input)) {
+    throw buatError(400, 'Body data buku harus berupa object JSON');
+  }
+
+  const objekInventory = input.inventory && typeof input.inventory === 'object' && !Array.isArray(input.inventory)
+    ? input.inventory
+    : null;
+
+  const isbnMentah = typeof input.isbn === 'string' ? input.isbn.trim() : '';
+  const kategoriMentah = typeof input.category === 'string' ? input.category.trim() : '';
+  const rakMentah = objekInventory && typeof objekInventory.shelf === 'string'
+    ? objekInventory.shelf.trim()
+    : (typeof input.shelf === 'string' ? input.shelf.trim() : '');
+
+  const totalStokMentah = objekInventory && objekInventory.totalStock !== undefined
+    ? Number(objekInventory.totalStock)
+    : Number(input.totalStock);
+
+  const kurang = [];
+  if (!isbnMentah) kurang.push('isbn');
+  if (!kategoriMentah) kurang.push('category');
+  if (!rakMentah) kurang.push('shelf');
+  if (kurang.length > 0) {
+    throw buatError(400, `Field wajib belum diisi: ${kurang.join(', ')}`);
+  }
+
+  const isbnBersih = normalisasiIsbn(isbnMentah);
+  if (!/^[0-9]{9}[0-9X]$|^[0-9]{13}$/.test(isbnBersih)) {
+    throw buatError(400, 'Format isbn tidak valid (gunakan ISBN-10 atau ISBN-13)');
+  }
+
+  if (!Number.isInteger(totalStokMentah) || totalStokMentah < 1) {
+    throw buatError(400, 'totalStock harus berupa bilangan bulat positif minimal 1');
+  }
+
+  const judulManual = typeof input.title === 'string' ? input.title.trim() : '';
+  const penulisManual = typeof input.author === 'string' ? input.author.trim() : '';
+
+  let judulAkhir = judulManual;
+  let penulisAkhir = penulisManual;
+
+  if (!judulAkhir || !penulisAkhir) {
+    const metadata = await ambilMetadataOpenLibrary(isbnBersih);
+    if (!judulAkhir && metadata.found && metadata.title) {
+      judulAkhir = metadata.title.trim();
+    }
+    if (!penulisAkhir && metadata.found && metadata.authors.length > 0) {
+      penulisAkhir = metadata.authors.join(', ');
+    }
+  }
+
+  if (!judulAkhir) {
+    throw buatError(400, 'Judul buku (title) tidak ditemukan di Open Library dan wajib diisi secara manual');
+  }
+  if (!penulisAkhir) {
+    penulisAkhir = bukuLama ? bukuLama.author : 'Penulis Tidak Diketahui';
+  }
+
+  const adaAvailableInput = (objekInventory && objekInventory.availableStock !== undefined)
+    || input.availableStock !== undefined;
+
+  let availableStockAkhir;
+  if (adaAvailableInput) {
+    availableStockAkhir = objekInventory && objekInventory.availableStock !== undefined
+      ? Number(objekInventory.availableStock)
+      : Number(input.availableStock);
+
+    if (!Number.isInteger(availableStockAkhir) || availableStockAkhir < 0 || availableStockAkhir > totalStokMentah) {
+      throw buatError(400, 'availableStock harus berupa bilangan bulat antara 0 hingga totalStock');
+    }
+  } else if (bukuLama) {
+    const sedangDipinjam = Math.max(0, bukuLama.totalStock - bukuLama.availableStock);
+    if (totalStokMentah < sedangDipinjam) {
+      throw buatError(400, `totalStock tidak boleh lebih kecil dari jumlah buku yang sedang dipinjam (${sedangDipinjam})`);
+    }
+    availableStockAkhir = totalStokMentah - sedangDipinjam;
+  } else {
+    availableStockAkhir = totalStokMentah;
+  }
+
+  return {
+    isbn: isbnBersih,
+    title: judulAkhir,
+    author: penulisAkhir,
+    category: kategoriMentah,
+    shelf: rakMentah,
+    totalStock: totalStokMentah,
+    availableStock: availableStockAkhir
+  };
+}
+
+async function tambahDataBuku(input) {
+  const bersih = await siapkanDataBukuBersih(input, null);
+  const daftarBuku = await bacaDataBuku();
+  const idBaru = daftarBuku.length === 0 ? 1 : Math.max(...daftarBuku.map((b) => b.id)) + 1;
+  const bukuBaru = { id: idBaru, ...bersih };
+
+  daftarBuku.push(bukuBaru);
+  await simpanDataBuku(daftarBuku);
+  return bukuBaru;
+}
+
+async function ubahDataBuku(id, input) {
+  const daftarBuku = await bacaDataBuku();
+  const index = daftarBuku.findIndex((b) => b.id === id);
+  if (index === -1) {
+    throw buatError(404, `Buku dengan id ${id} tidak ditemukan`);
+  }
+
+  const bersih = await siapkanDataBukuBersih(input, daftarBuku[index]);
+  daftarBuku[index] = { id: id, ...bersih };
+  await simpanDataBuku(daftarBuku);
+  return daftarBuku[index];
+}
+
+async function hapusDataBuku(id) {
+  const daftarBuku = await bacaDataBuku();
+  const index = daftarBuku.findIndex((b) => b.id === id);
+  if (index === -1) {
+    throw buatError(404, `Buku dengan id ${id} tidak ditemukan`);
+  }
+
+  const daftarPeminjaman = await bacaDataPeminjaman();
+  const masihDipinjam = daftarPeminjaman.some((p) => p.bookId === id && p.status === 'borrowed');
+  if (masihDipinjam) {
+    throw buatError(400, `Buku dengan id ${id} tidak dapat dihapus karena masih berstatus dipinjam`);
+  }
+
+  daftarBuku.splice(index, 1);
+  await simpanDataBuku(daftarBuku);
+}
+
+
+// ---------- logika bisnis peminjaman ----------
+async function tambahDataPeminjaman(input, pengguna) {
+  if (input === null || typeof input !== 'object' || Array.isArray(input)) {
+    throw buatError(400, 'Body peminjaman harus berupa object JSON yang memuat bookId');
+  }
+
+  const bookId = Number(input.bookId);
+  if (!Number.isInteger(bookId) || bookId < 1) {
+    throw buatError(400, 'bookId harus berupa bilangan bulat positif');
+  }
+
+  const daftarBuku = await bacaDataBuku();
+  const indexBuku = daftarBuku.findIndex((b) => b.id === bookId);
+  if (indexBuku === -1) {
+    throw buatError(404, `Buku dengan id ${bookId} tidak ditemukan`);
+  }
+
+  const buku = daftarBuku[indexBuku];
+  if (buku.availableStock < 1) {
+    throw buatError(400, `Stok buku "${buku.title}" sedang habis (availableStock: 0)`);
+  }
+
+  const borrowDate = tanggalHariIniWita();
+  const infoJatuhTempo = await hitungJatuhTempoKerja(borrowDate);
+
+  daftarBuku[indexBuku] = {
+    ...buku,
+    availableStock: buku.availableStock - 1
+  };
+  await simpanDataBuku(daftarBuku);
+
+  const daftarPeminjaman = await bacaDataPeminjaman();
+  const idBaru = daftarPeminjaman.length === 0 ? 1 : Math.max(...daftarPeminjaman.map((p) => p.id)) + 1;
+
+  const peminjamanBaru = {
+    id: idBaru,
+    bookId: buku.id,
+    userId: Number(pengguna.sub),
+    borrowerName: pengguna.fullName || pengguna.username,
+    borrowDate: borrowDate,
+    dueDate: infoJatuhTempo.dueDate,
+    holidayAdjusted: infoJatuhTempo.holidayAdjusted,
+    holidayNote: infoJatuhTempo.holidayNote,
+    status: 'borrowed'
+  };
+
+  daftarPeminjaman.push(peminjamanBaru);
+  await simpanDataPeminjaman(daftarPeminjaman);
+  return peminjamanBaru;
+}
+
+async function kembalikanDataPeminjaman(id, bodyOpsional) {
+  if (bodyOpsional !== null && (typeof bodyOpsional !== 'object' || Array.isArray(bodyOpsional))) {
+    throw buatError(400, 'Body pengembalian harus berupa object JSON');
+  }
+
+  const daftarPeminjaman = await bacaDataPeminjaman();
+  const indexPinjam = daftarPeminjaman.findIndex((p) => p.id === id);
+  if (indexPinjam === -1) {
+    throw buatError(404, `Transaksi peminjaman dengan id ${id} tidak ditemukan`);
+  }
+
+  const pinjam = daftarPeminjaman[indexPinjam];
+  if (pinjam.status === 'returned') {
+    throw buatError(400, `Transaksi peminjaman dengan id ${id} sudah berstatus returned`);
+  }
+
+  const returnDate = bodyOpsional && typeof bodyOpsional.returnDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(bodyOpsional.returnDate)
+    ? bodyOpsional.returnDate
+    : tanggalHariIniWita();
+
+  const daftarBuku = await bacaDataBuku();
+  const indexBuku = daftarBuku.findIndex((b) => b.id === pinjam.bookId);
+  if (indexBuku !== -1) {
+    const buku = daftarBuku[indexBuku];
+    daftarBuku[indexBuku] = {
+      ...buku,
+      availableStock: Math.min(buku.totalStock, buku.availableStock + 1)
+    };
+    await simpanDataBuku(daftarBuku);
+  }
+
+  daftarPeminjaman[indexPinjam] = {
+    ...pinjam,
+    returnDate: returnDate,
+    status: 'returned'
+  };
+  await simpanDataPeminjaman(daftarPeminjaman);
+  return daftarPeminjaman[indexPinjam];
+}
+
+async function hapusDataPeminjaman(id) {
+  const daftarPeminjaman = await bacaDataPeminjaman();
+  const indexPinjam = daftarPeminjaman.findIndex((p) => p.id === id);
+  if (indexPinjam === -1) {
+    throw buatError(404, `Transaksi peminjaman dengan id ${id} tidak ditemukan`);
+  }
+
+  const pinjam = daftarPeminjaman[indexPinjam];
+  if (pinjam.status === 'borrowed') {
+    const daftarBuku = await bacaDataBuku();
+    const indexBuku = daftarBuku.findIndex((b) => b.id === pinjam.bookId);
+    if (indexBuku !== -1) {
+      const buku = daftarBuku[indexBuku];
+      daftarBuku[indexBuku] = {
+        ...buku,
+        availableStock: Math.min(buku.totalStock, buku.availableStock + 1)
+      };
+      await simpanDataBuku(daftarBuku);
+    }
+  }
+
+  daftarPeminjaman.splice(indexPinjam, 1);
+  await simpanDataPeminjaman(daftarPeminjaman);
+}
+
+function saringKoleksiBuku(daftarBuku, { title, isbn, category }) {
+  let hasil = daftarBuku;
+  if (title) {
+    const kataKunci = title.trim().toLowerCase();
+    hasil = hasil.filter((b) => b.title.toLowerCase().includes(kataKunci));
+  }
+  if (isbn) {
+    const targetIsbn = normalisasiIsbn(isbn);
+    hasil = hasil.filter((b) => normalisasiIsbn(b.isbn) === targetIsbn);
+  }
+  if (category) {
+    const targetKategori = category.trim().toLowerCase();
+    hasil = hasil.filter((b) => b.category.toLowerCase().includes(targetKategori));
+  }
+  return hasil;
+}
+
+
+// ---------- handler REST ----------
+async function tanganiLogin(req, res) {
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
+    return kirimError(res, 405, 'Endpoint /login hanya menerima method POST');
+  }
+
+  const input = await bacaBody(req);
+  const lengkap = input !== null
+    && typeof input === 'object'
+    && !Array.isArray(input)
+    && typeof input.username === 'string'
+    && input.username.trim() !== ''
+    && typeof input.password === 'string'
+    && input.password !== '';
+
+  if (!lengkap) {
+    return kirimError(res, 400, 'Body harus memuat username dan password');
+  }
+
+  const daftarPengguna = await bacaDataPengguna();
+  const pengguna = daftarPengguna.find((u) => u.username === input.username.trim());
+  if (!pengguna || !passwordCocok(input.password, pengguna)) {
+    return kirimError(res, 401, 'Username atau password salah');
+  }
+
+  kirimJSON(res, 200, {
+    token: buatToken(pengguna),
+    tokenType: 'Bearer',
+    expiresIn: MASA_TOKEN
+  });
+}
+
+async function tanganiBukuV1(req, res, url, alamat) {
+  if (alamat.length === 1) {
+    if (req.method !== 'GET') {
+      res.setHeader('Allow', 'GET');
+      return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint /v1/books (versi lama hanya baca)`);
+    }
+
+    const daftarBuku = await bacaDataBuku();
+    const tersaring = saringKoleksiBuku(daftarBuku, {
+      title: url.searchParams.get('title'),
+      isbn: url.searchParams.get('isbn'),
+      category: url.searchParams.get('category')
+    });
+    return kirimJSON(res, 200, tersaring.map(bentukBukuV1));
+  }
+
+  const id = Number(alamat[1]);
+  if (!Number.isInteger(id) || id < 1) {
+    return kirimError(res, 400, 'id harus berupa bilangan bulat positif');
+  }
+
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint /v1/books/:id`);
+  }
+
+  const daftarBuku = await bacaDataBuku();
+  const buku = daftarBuku.find((b) => b.id === id);
+  if (!buku) {
+    return kirimError(res, 404, `Buku dengan id ${id} tidak ditemukan`);
+  }
+
+  kirimJSON(res, 200, bentukBukuV1(buku));
+}
+
+async function daftarBukuV2(req, res, url) {
+  const queryTitle = url.searchParams.get('title');
+  const queryIsbn = url.searchParams.get('isbn');
+  const queryCategory = url.searchParams.get('category');
+
+  const [daftarBuku, serviceStatus] = await Promise.all([
+    bacaDataBuku(),
+    statusLayananHariIni()
+  ]);
+
+  const tersaring = saringKoleksiBuku(daftarBuku, {
+    title: queryTitle,
+    isbn: queryIsbn,
+    category: queryCategory
+  });
+
+  const dataV2 = await Promise.all(tersaring.map((buku) => bentukBukuV2(buku)));
+
+  const respons = {
+    institution: NAMA_INSTITUSI,
+    serviceStatus: serviceStatus,
+    total: dataV2.length,
+    data: dataV2
+  };
+
+  if (queryIsbn && dataV2.length === 0) {
+    const referensi = await ambilMetadataOpenLibrary(queryIsbn);
+    respons.openLibraryReference = {
+      ...referensi,
+      note: referensi.found
+        ? 'Buku belum tersedia di rak lokal Perpusda Sulteng, menampilkan referensi dari Open Library'
+        : referensi.note
+    };
+  }
+
+  kirimJSON(res, 200, respons);
+}
+
+async function detailBukuV2(req, res, id) {
+  const daftarBuku = await bacaDataBuku();
+  const buku = daftarBuku.find((b) => b.id === id);
+  if (!buku) {
+    return kirimError(res, 404, `Buku dengan id ${id} tidak ditemukan`);
+  }
+  kirimJSON(res, 200, await bentukBukuV2(buku));
+}
+
+async function tambahBukuV2(req, res) {
+  const input = await bacaBody(req);
+  const bukuBaru = await tambahDataBuku(input);
+  res.setHeader('Location', `/v2/books/${bukuBaru.id}`);
+  kirimJSON(res, 201, await bentukBukuV2(bukuBaru));
+}
+
+async function ubahBukuV2(req, res, id) {
+  const input = await bacaBody(req);
+  const bukuDiperbarui = await ubahDataBuku(id, input);
+  kirimJSON(res, 200, await bentukBukuV2(bukuDiperbarui));
+}
+
+async function hapusBukuV2(req, res, id) {
+  await hapusDataBuku(id);
+  res.writeHead(204);
+  res.end();
+}
+
+async function daftarPeminjamanV2(req, res, url, pengguna) {
+  let daftar = await bacaDataPeminjaman();
+
+  if (pengguna.role !== 'admin') {
+    daftar = daftar.filter((p) => p.userId === Number(pengguna.sub));
+  }
+
+  const filterStatus = url.searchParams.get('status');
+  if (filterStatus) {
+    daftar = daftar.filter((p) => p.status === filterStatus);
+  }
+
+  kirimJSON(res, 200, daftar);
+}
+
+async function detailPeminjamanV2(req, res, id, pengguna) {
+  const daftar = await bacaDataPeminjaman();
+  const pinjam = daftar.find((p) => p.id === id);
+  if (!pinjam) {
+    return kirimError(res, 404, `Transaksi peminjaman dengan id ${id} tidak ditemukan`);
+  }
+
+  if (pengguna.role !== 'admin' && pinjam.userId !== Number(pengguna.sub)) {
+    return kirimError(res, 403, 'Anda tidak berhak mengakses data peminjaman milik anggota lain');
+  }
+
+  kirimJSON(res, 200, pinjam);
+}
+
+async function tambahPeminjamanV2(req, res, pengguna) {
+  const input = await bacaBody(req);
+  const pinjamBaru = await tambahDataPeminjaman(input, pengguna);
+  res.setHeader('Location', `/v2/loans/${pinjamBaru.id}`);
+  kirimJSON(res, 201, pinjamBaru);
+}
+
+async function kembalikanPeminjamanV2(req, res, id) {
+  const bodyOpsional = await bacaBody(req);
+  const pinjamDiperbarui = await kembalikanDataPeminjaman(id, bodyOpsional);
+  kirimJSON(res, 200, pinjamDiperbarui);
+}
+
+async function hapusPeminjamanV2(req, res, id) {
+  await hapusDataPeminjaman(id);
+  res.writeHead(204);
+  res.end();
+}
+
+
+// ---------- router ----------
+async function router(req, res) {
+  const url = new URL(req.url, 'http://localhost');
+  const segmen = url.pathname.split('/').filter(Boolean);
+
+  const aplikasi = await periksaKunciApi(req);
+  console.log(`  aplikasi: ${aplikasi.aplikasi || aplikasi.client}`);
+
+  if (segmen[0] === 'login' && segmen.length === 1) {
+    return tanganiLogin(req, res);
+  }
+
+  // Seluruh endpoint REST wajib diawali versi /v1 atau /v2
+  const versi = segmen[0];
+  if (versi !== 'v1' && versi !== 'v2') {
+    return kirimError(res, 404, 'Alamat REST harus diawali /v1 atau /v2');
+  }
+
+  const alamat = segmen.slice(1);
+
+  if (versi === 'v1') {
+    res.setHeader('Sunset', new Date(TANGGAL_V1_BERAKHIR).toUTCString());
+    if (alamat[0] === 'books' && alamat.length >= 1 && alamat.length <= 2) {
+      return tanganiBukuV1(req, res, url, alamat);
+    }
+    return kirimError(res, 404, 'Endpoint tidak ditemukan pada versi v1. Gunakan /v2/books atau /v2/loans');
+  }
+
+  // Routing /v2/books
+  if (alamat[0] === 'books' && alamat.length >= 1 && alamat.length <= 2) {
+    if (alamat.length === 1) {
+      if (req.method === 'GET') return daftarBukuV2(req, res, url);
+      if (req.method === 'POST') {
+        wajibPeran(bacaPengguna(req), ['admin']);
+        return tambahBukuV2(req, res);
+      }
+      res.setHeader('Allow', 'GET, POST');
+      return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint ini`);
+    }
+
+    const idBuku = Number(alamat[1]);
+    if (!Number.isInteger(idBuku) || idBuku < 1) {
+      return kirimError(res, 400, 'id harus berupa bilangan bulat positif');
+    }
+
+    if (req.method === 'GET') return detailBukuV2(req, res, idBuku);
+    if (req.method === 'PUT') {
+      wajibPeran(bacaPengguna(req), ['admin']);
+      return ubahBukuV2(req, res, idBuku);
+    }
+    if (req.method === 'DELETE') {
+      wajibPeran(bacaPengguna(req), ['admin']);
+      return hapusBukuV2(req, res, idBuku);
+    }
+    res.setHeader('Allow', 'GET, PUT, DELETE');
+    return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint ini`);
+  }
+
+  // Routing /v2/loans
+  if (alamat[0] === 'loans' && alamat.length >= 1 && alamat.length <= 2) {
+    if (alamat.length === 1) {
+      if (req.method === 'GET') {
+        const pengguna = wajibPeran(bacaPengguna(req), ['admin', 'member']);
+        return daftarPeminjamanV2(req, res, url, pengguna);
+      }
+      if (req.method === 'POST') {
+        const pengguna = wajibPeran(bacaPengguna(req), ['admin', 'member']);
+        return tambahPeminjamanV2(req, res, pengguna);
+      }
+      res.setHeader('Allow', 'GET, POST');
+      return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint ini`);
+    }
+
+    const idPinjam = Number(alamat[1]);
+    if (!Number.isInteger(idPinjam) || idPinjam < 1) {
+      return kirimError(res, 400, 'id harus berupa bilangan bulat positif');
+    }
+
+    if (req.method === 'GET') {
+      const pengguna = wajibPeran(bacaPengguna(req), ['admin', 'member']);
+      return detailPeminjamanV2(req, res, idPinjam, pengguna);
+    }
+    if (req.method === 'PUT') {
+      wajibPeran(bacaPengguna(req), ['admin']);
+      return kembalikanPeminjamanV2(req, res, idPinjam);
+    }
+    if (req.method === 'DELETE') {
+      wajibPeran(bacaPengguna(req), ['admin']);
+      return hapusPeminjamanV2(req, res, idPinjam);
+    }
+    res.setHeader('Allow', 'GET, PUT, DELETE');
+    return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint ini`);
+  }
+
+  return kirimError(res, 404, 'Endpoint tidak ditemukan');
+}
+
+
 // ---------- server ----------
 const server = http.createServer(async (req, res) => {
   console.log(`${new Date().toISOString()} ${req.method} ${req.url}`);
@@ -1552,7 +3647,7 @@ server.listen(PORT, () => {
 });
 ```
 
-### 3.3 Perintah Git Commit & Merge Akbar (Tahap 3)
+### Langkah 3 — Perintah Git Commit & Merge Akbar (Tahap 3)
 ```bash
 git add server.js
 git commit -m "Tambah REST /v2/books, /v2/loans berelasi, dan header Sunset pada /v1/books"
@@ -1568,9 +3663,9 @@ git push origin main
 # TAHAP 4 — GraphQL & Client Console (Bagus)
 
 **Branch:** `feat/graphql-client-konsol`
-**Tugas Bagus:** Memasang package `graphql@16`, memperbarui `package.json`, menambahkan endpoint `POST /graphql` (`schema`, `saringPeminjamanUntukPengguna`, `lengkapiPeminjaman`, `lengkapiBuku`, `resolver`, `tanganiGraphQL`) ke `server.js`, serta membuat aplikasi `client-konsol.js`.
+Pada tahap ini **Bagus** memasang `graphql@16`, memperbarui `package.json`, menyisipkan endpoint `POST /graphql` ke dalam `server.js`, dan membuat file baru `client-konsol.js`.
 
-### 4.1 Perintah Git Awal & Instalasi Package (Bagus)
+### Langkah 1 — Tarik Update `main`, Buat Branch, & Install `graphql@16`
 ```bash
 git clone https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4.git
 cd project-base-2-api-kelompok-4
@@ -1580,7 +3675,8 @@ git switch -c feat/graphql-client-konsol
 npm install graphql@16
 ```
 
-### 4.2 Isi Lengkap `package.json` Setelah Update Bagus
+### Langkah 2 — Ganti Seluruh Isi `package.json`
+Buka `package.json`, hapus seluruh isinya, lalu gantikan dengan kode berikut:
 ```json
 {
   "name": "projek-api-kelompok-4",
@@ -1607,14 +3703,28 @@ npm install graphql@16
 }
 ```
 
-### 4.3 Kode Lengkap Bagian GraphQL yang Ditambahkan Bagus ke `server.js`
+### Langkah 3 — Perubahan pada `server.js` oleh Bagus (3 Titik Jelas)
 
-1. **Impor `graphql` di baris ke-5 `server.js`:**
-```javascript
-const { buildSchema, graphql } = require('graphql');
-```
+#### Titik 1: Tambahkan Pemanggilan Module `graphql` di Baris ke-5 `server.js`
+* **Cari** 4 baris paling atas `server.js`:
+  ```javascript
+  const http = require('http');
+  const fs = require('fs/promises');
+  const path = require('path');
+  const crypto = require('crypto');
+  ```
+* **Tambahkan** 1 baris baru tepat di bawah `const crypto = require('crypto');` sehingga menjadi:
+  ```javascript
+  const http = require('http');
+  const fs = require('fs/promises');
+  const path = require('path');
+  const crypto = require('crypto');
+  const { buildSchema, graphql } = require('graphql');
+  ```
 
-2. **Bagian GraphQL Schema, Fungsi Pelengkap Related Data, Resolver, dan Handler `tanganiGraphQL` (diletakkan tepat di atas `// ---------- router ----------`):**
+#### Titik 2: Sisipkan Schema, Fungsi Pelengkap, Resolver, & Handler GraphQL
+* **Cari** baris komentar `// ---------- router ----------`.
+* **Tempelkan** seluruh kode GraphQL berikut **TEPAT DI ATAS** baris `// ---------- router ----------` (yakni tepat di bawah fungsi `hapusPeminjamanV2`):
 ```javascript
 // ---------- graphql: schema ----------
 const schema = buildSchema(`
@@ -1793,9 +3903,30 @@ async function tanganiGraphQL(req, res) {
 
 ```
 
-### 4.4 Isi Lengkap Final `server.js` (100% Utuh Setelah Tahap 4)
+#### Titik 3: Daftarkan Route `/graphql` di dalam Fungsi `router`
+* **Cari** bagian awal fungsi `router(req, res)`:
+  ```javascript
+    if (segmen[0] === 'login' && segmen.length === 1) {
+      return tanganiLogin(req, res);
+    }
 
-Agar tidak ada salah letak baris sedikit pun setelah penggabungan Tahap 0 s/d Tahap 4, berikut adalah isi utuh `server.js` final:
+    // Seluruh endpoint REST wajib diawali versi /v1 atau /v2
+  ```
+* **Sisipkan** 3 baris `if` untuk `graphql` tepat di bawah blok `if (segmen[0] === 'login'...)` sehingga menjadi:
+  ```javascript
+    if (segmen[0] === 'login' && segmen.length === 1) {
+      return tanganiLogin(req, res);
+    }
+
+    if (segmen[0] === 'graphql' && segmen.length === 1) {
+      return tanganiGraphQL(req, res);
+    }
+
+    // Seluruh endpoint REST wajib diawali versi /v1 atau /v2
+  ```
+
+### (Alternatif Anti-Bingung Bagus) Kode Utuh `server.js` Hasil Akhir Tahap 4 (Final)
+Atau langsung salin dan ganti seluruh isi `server.js` dengan kode utuh final berikut:
 
 ```javascript
 const http = require('http');
@@ -3043,7 +5174,9 @@ server.listen(PORT, () => {
 });
 ```
 
-### 4.5 Buat File `client-konsol.js` (100% Kode Lengkap)
+### Langkah 4 — Buat File Baru `client-konsol.js` (Sejajar dengan `server.js`)
+Buat file baru bernama `client-konsol.js` lalu tempelkan seluruh kode berikut:
+
 ```javascript
 const readline = require('readline/promises');
 const { stdin: input, stdout: output } = require('process');
@@ -3462,7 +5595,7 @@ main().catch((err) => {
 });
 ```
 
-### 4.6 Perintah Git Commit & Merge Bagus
+### Langkah 5 — Perintah Git Commit & Merge Bagus
 ```bash
 git add package.json package-lock.json server.js client-konsol.js
 git commit -m "Tambah endpoint POST /graphql terproteksi dan aplikasi client-konsol.js"
@@ -3478,9 +5611,9 @@ git push origin main
 # TAHAP 5 — Dokumentasi OpenAPI, Pengujian Postman, & Rilis `v2.0.0` (Cuti)
 
 **Branch:** `docs/openapi-testing`
-**Tugas Cuti:** Menambahkan file `openapi.yaml` (OpenAPI 3.0.3), `postman_collection.json` (44 request positif & negatif), dan `README.md`, lalu menggabungkannya ke `main` dan memberi tag rilis akhir `v2.0.0`.
+Pada tahap terakhir ini **Cuti** tidak mengubah `server.js`, melainkan membuat 3 file baru (`openapi.yaml`, `postman_collection.json`, dan `README.md`), lalu melakukan merge ke `main` dan memberi tag rilis `v2.0.0`.
 
-### 5.1 Perintah Git Awal Cuti
+### Langkah 1 — Tarik Update `main` & Buat Branch `docs/openapi-testing`
 ```bash
 git clone https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4.git
 cd project-base-2-api-kelompok-4
@@ -3489,7 +5622,9 @@ git pull origin main
 git switch -c docs/openapi-testing
 ```
 
-### 5.2 Buat File `openapi.yaml` (100% Kode Lengkap)
+### Langkah 2 — Buat File Baru `openapi.yaml` (Sejajar dengan `server.js`)
+Buat file baru bernama `openapi.yaml` lalu tempelkan seluruh kode berikut:
+
 ```yaml
 openapi: 3.0.3
 info:
@@ -4240,7 +6375,9 @@ components:
             $ref: '#/components/schemas/Error'
 ```
 
-### 5.3 Buat File `postman_collection.json` (100% Kode Lengkap — 44 Request Positif & Negatif)
+### Langkah 3 — Buat File Baru `postman_collection.json` (Sejajar dengan `server.js`)
+Buat file baru bernama `postman_collection.json` lalu tempelkan seluruh kode berikut:
+
 ```json
 {
   "info": {
@@ -5725,7 +7862,9 @@ components:
 }
 ```
 
-### 5.4 Buat File `README.md` (100% Kode Lengkap)
+### Langkah 4 — Buat File Baru `README.md` (Sejajar dengan `server.js`)
+Buat file baru bernama `README.md` lalu tempelkan seluruh kode berikut:
+
 ````markdown
 # API Layanan Katalog & Peminjaman Buku — Perpusda Sulawesi Tengah
 
@@ -5859,7 +7998,7 @@ node client-konsol.js
    - Seluruh skenario `TC1` hingga `TC10` berjalan berurutan dan bersifat *idempotent* (membersihkan kembali data uji pada akhir eksekusi sehingga dapat dijalankan berulang kali dengan hasil 100% lulus).
 ````
 
-### 5.5 Perintah Git Commit, Merge, & Tag Rilis Akhir `v2.0.0` (Cuti)
+### Langkah 5 — Perintah Git Commit, Merge, & Tag Rilis `v2.0.0` (Cuti)
 ```bash
 git restore data/buku.json data/peminjaman.json
 git status
@@ -5876,7 +8015,9 @@ git push origin v2.0.0
 
 ---
 
-## Cek Riwayat Akhir untuk Screenshot Laporan (Bab 7 & Bab 9)
+## Verifikasi Akhir Riwayat Git (Untuk Screenshot Laporan Bab 7 & Bab 9)
+
+Setelah Tahap 5 selesai, jalankan perintah berikut di terminal:
 
 ```bash
 git log --oneline --graph --all
