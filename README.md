@@ -1,116 +1,44 @@
-# Panduan Alur Pengerjaan Estafet & Repository GitHub — Kelompok 4
+# Modul Alur Pengerjaan Proyek Kelompok 4 (Bertahap v1 $\rightarrow$ v2)
 
-Dokumen ini menjadi panduan praktis langkah demi langkah bagi seluruh anggota **Kelompok 4** untuk mengerjakan proyek **API Perpustakaan Provinsi Sulawesi Tengah (Perpusda Sulteng)** secara berurutan dari rilis awal **`v1.0.0`** hingga rilis akhir **`v2.0.0`** agar riwayat *branch*, *commit*, *merge*, dan *tag* di GitHub tercatat rapi atas nama masing-masing anggota.
-
----
-
-## 1. Struktur Isi Repository GitHub (Target Akhir)
-
-Pastikan struktur file yang **terunggah ke GitHub** hanya berisi file proyek dan data awal (bebas dari file rahasia dan `node_modules`).
-
-```text
-projek-api-kelompok-4/
-├── data/
-│   ├── buku.json                 # [ADA DI GITHUB] Katalog awal Perpusda Sulteng
-│   └── peminjaman.json           # [ADA DI GITHUB] Data relasi peminjaman awal
-├── .gitignore                    # [ADA DI GITHUB] Memblokir file rahasia & node_modules
-├── buat-pengguna.js              # [ADA DI GITHUB] CLI pembuat user (hash scryptSync)
-├── client-konsol.js              # [ADA DI GITHUB] Client terminal (API Key + Login + Token)
-├── openapi.yaml                  # [ADA DI GITHUB] Dokumentasi OpenAPI 3.0.3 (Swagger Editor)
-├── package.json                  # [ADA DI GITHUB] Dependencies hanya memuat "graphql"
-├── package-lock.json             # [ADA DI GITHUB] Kunci versi dependency graphql
-├── postman_collection.json       # [ADA DI GITHUB] Koleksi & test script Collection Runner
-├── README.md                     # [ADA DI GITHUB] Panduan instalasi & cara menjalankan
-└── server.js                     # [ADA DI GITHUB] Server utama REST v1/v2 + GraphQL + Security
-```
-
-**File yang WAJIB diabaikan (TIDAK BOLEH muncul di GitHub):**
-* `node_modules/`
-* `.env`
-* `data/pengguna.json`
-* `data/kunci-api.json`
-
-**Daftar Branch & Tag di GitHub:**
-* Branch utama: `main`
-* Branch fitur (5 anggota):
-  1. `feat/keamanan-autentikasi` *(Maira)*
-  2. `feat/integrasi-public-api` *(Akbar)*
-  3. `feat/rest-versioning` *(Bagus)*
-  4. `feat/graphql-client-konsol` *(Andhin)*
-  5. `docs/openapi-testing` *(Cuti)*
-* Daftar Git Tag:
-  * `v1.0.0` *(Fondasi awal API `/v1/books`)*
-  * `v2.0.0` *(Rilis final lengkap standar industri Sub-CPMK 5)*
+Panduan ini disusun agar **5 anggota kelompok** (**Akbar**, **Maira**, **Andhin**, **Bagus**, dan **Cuti**) dapat mengerjakan proyek **API Layanan Katalog & Peminjaman Buku — Perpusda Sulawesi Tengah** secara bertahap di GitHub sehingga:
+1. Setiap anggota memiliki **branch**, **commit atas nama sendiri**, dan **riwayat merge** ke `main` (memenuhi syarat 35% nilai individu).
+2. Proyek berkembang rapi dari **versi awal `v1` (Sub-CPMK 4)** menjadi **versi standar industri `v2` (Sub-CPMK 5)** tanpa bentrok (*merge conflict*).
 
 ---
 
-## 2. Persiapan Wajib Sebelum Mulai (Untuk Semua Anggota)
+## Pembagian Peran & Urutan Pengerjaan
 
-### A. Undang Collaborator di GitHub (Dilakukan Akbar)
-1. Buka repository GitHub kelompok $\rightarrow$ tab **Settings** $\rightarrow$ **Collaborators**.
-2. Klik **Add people**, lalu masukkan username/email GitHub milik **Maira, Bagus, Andhin, dan Cuti**.
-3. Pastikan keempat anggota membuka email/notifikasi GitHub dan klik **Accept Invitation**.
+| Urutan | Anggota | Branch | Fokus Pekerjaan |
+| :---: | :--- | :--- | :--- |
+| **Tahap 0** | **Akbar** | `main` (`tag: v1.0.0`) | Inisialisasi repo GitHub, setup dasar `v1` (`/books` flat JSON), `.gitignore`, dan undang 4 kolaborator. |
+| **Tahap 1** | **Maira** | `feat/integrasi-public-api` | Integrasi **Open Library API** & **Nager.Date Holiday API** (+ `AbortSignal.timeout(4000)` & *fallback*). |
+| **Tahap 2** | **Andhin** | `feat/keamanan-autentikasi` | CLI `buat-pengguna.js`, validasi `x-api-key`, `POST /login` JWT `HS256`, `wajibLogin`, dan `wajibPeran`. |
+| **Tahap 3** | **Akbar** | `feat/rest-versioning` | REST `/v2/books` (filter `?title=`, `?isbn=`, `?category=`), `/v2/loans` (stok & jatuh tempo), + header `Sunset` pada `/v1/books`. |
+| **Tahap 4** | **Bagus** | `feat/graphql-client-konsol` | Install `graphql@16`, endpoint `POST /graphql` (query, related data, privasi `loans`, mutation), dan `client-konsol.js`. |
+| **Tahap 5** | **Cuti** | `docs/openapi-testing` | Dokumentasi `openapi.yaml`, `postman_collection.json`, `README.md`, merge ke `main`, dan rilis `tag: v2.0.0`. |
 
-### B. Atur Identitas Git di Laptop Masing-Masing
-Wajib menggunakan **nama lengkap** dan **email yang sama dengan akun GitHub** agar grafik kontribusi terbaca:
+> **Aturan Emas Tim:** Kerjakan berurutan dari Tahap 0 $\rightarrow$ Tahap 5. Sebelum membuat branch baru, anggota berikutnya wajib menjalankan `git checkout main` lalu `git pull origin main` agar kode selalu terbaru dan bebas konflik.
+
+---
+
+## Persiapan Git (Dilakukan Sekali di Laptop Masing-Masing)
+
+Setiap anggota wajib mengatur identitas Git sesuai **nama lengkap** dan **email akun GitHub** masing-masing:
 
 ```bash
-# Maira (F5512510006)
-git config --global user.name "Humaira Islami Risya Adam"
-git config --global user.email "email-github-maira@contoh.com"
-
-# Akbar (F5512520037)
-git config --global user.name "Moh Akbar Nusantara"
-git config --global user.email "email-github-akbar@contoh.com"
-
-# Bagus (F5512510009)
-git config --global user.name "Bagus Aldy Putra"
-git config --global user.email "email-github-bagus@contoh.com"
-
-# Andhin (F5512510010)
-git config --global user.name "Andhin Anggraini Bantulu"
-git config --global user.email "email-github-andhin@contoh.com"
-
-# Cuti (F5512510022)
-git config --global user.name "Cut Safira"
-git config --global user.email "email-github-cuti@contoh.com"
-```
-
-### C. File Rahasia Lokal (Dibuat Manual di Laptop Masing-Masing Saat Uji Coba)
-Setiap kali anggota baru melakukan `git clone`, buat ketiga file berikut secara lokal (tidak akan terunggah karena sudah masuk `.gitignore`):
-
-1. **`.env`**
-```env
-PORT=3000
-RAHASIA_TOKEN=kunci-rahasia-perpusda-sulawesi-tengah-2026-aman
-```
-
-2. **`data/kunci-api.json`**
-```json
-[
-  { "aplikasi": "Katalog Web Perpusda Sulteng", "kunci": "perpusda-sulteng-web-2026" },
-  { "aplikasi": "Client Konsol Pemustaka", "kunci": "perpusda-konsol-7712" }
-]
-```
-
-3. **`data/pengguna.json`** *(dibuat otomatis setelah Estafet 1 selesai)*:
-```bash
-node buat-pengguna.js pustakawan1 sulteng2026 admin "Pustakawan Utama Perpusda"
-node buat-pengguna.js F5512520037 kaili2026 member "Moh Akbar Nusantara"
+git config --global user.name "Nama Lengkap Anda"
+git config --global user.email "email-github-anda@contoh.com"
 ```
 
 ---
 
-## 3. FASE 1 — Fondasi Versi 1 (`v1.0.0`) oleh AKBAR
+## TAHAP 0 — Inisialisasi Proyek `v1` & Repository GitHub (Akbar)
 
-**Penanggung Jawab:** Moh Akbar Nusantara (`F5512520037`)  
-**Branch:** `main`  
-**Target:** Menyediakan struktur proyek, data awal JSON, dan server dasar versi `/v1/books` (format datar lama seperti proyek Sub-CPMK 4), lalu menandainya dengan tag **`v1.0.0`**.
+Pada tahap ini **Akbar** menyiapkan fondasi `v1` (tanpa auth, tanpa GraphQL, hanya `/books` versi flat) lalu mengunggahnya ke GitHub.
 
-### Langkah 1: Siapkan File Dasar
-Buat folder proyek baru (atau bersihkan folder repo), jalankan `npm init -y && npm install graphql@16`, lalu buat file-file berikut:
+### 0.1 File yang Disiapkan Akbar
 
-**1. `.gitignore`**
+1. **`.gitignore`**
 ```text
 node_modules/
 .env
@@ -118,7 +46,23 @@ data/pengguna.json
 data/kunci-api.json
 ```
 
-**2. `data/buku.json`**
+2. **`package.json`**
+```json
+{
+  "name": "projek-api-kelompok-4",
+  "version": "1.0.0",
+  "description": "API Layanan Katalog & Peminjaman Buku — Perpusda Sulteng",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "Kelompok 4 - Rekayasa API Universitas Tadulako",
+  "license": "ISC"
+}
+```
+
+3. **`data/buku.json`**
 ```json
 [
   {
@@ -154,7 +98,7 @@ data/kunci-api.json
 ]
 ```
 
-**3. `data/peminjaman.json`**
+4. **`data/peminjaman.json`**
 ```json
 [
   {
@@ -171,76 +115,34 @@ data/kunci-api.json
 ]
 ```
 
-**4. `server.js` (Versi Awal `v1.0.0`)**
+5. **`server.js` (Versi Awal `v1` Sederhana)**
 ```javascript
-console.log('Server API Perpustakaan Provinsi Sulawesi Tengah - v1.0.0');
-
 const http = require('http');
 const fs = require('fs/promises');
 const path = require('path');
 
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const FILE_BUKU = path.join(__dirname, 'data', 'buku.json');
-const FILE_PEMINJAMAN = path.join(__dirname, 'data', 'peminjaman.json');
 
-// ---------- helper respons ----------
 function kirimJSON(res, statusCode, data) {
-  const isiBody = JSON.stringify(data);
+  const body = JSON.stringify(data);
   res.writeHead(statusCode, {
     'Content-Type': 'application/json; charset=utf-8',
-    'Content-Length': Buffer.byteLength(isiBody)
+    'Content-Length': Buffer.byteLength(body)
   });
-  res.end(isiBody);
+  res.end(body);
 }
 
 function kirimError(res, statusCode, pesan) {
   kirimJSON(res, statusCode, { error: pesan });
 }
 
-// ---------- helper data ----------
 async function bacaDataBuku() {
-  const isi = await fs.readFile(FILE_BUKU, 'utf8');
-  return JSON.parse(isi);
+  const isi = (await fs.readFile(FILE_BUKU, 'utf8')).trim();
+  return isi ? JSON.parse(isi) : [];
 }
 
-async function simpanDataBuku(daftarBuku) {
-  await fs.writeFile(FILE_BUKU, JSON.stringify(daftarBuku, null, 2));
-}
-
-async function bacaDataPeminjaman() {
-  const isi = await fs.readFile(FILE_PEMINJAMAN, 'utf8');
-  return JSON.parse(isi);
-}
-
-async function simpanDataPeminjaman(daftarPinjam) {
-  await fs.writeFile(FILE_PEMINJAMAN, JSON.stringify(daftarPinjam, null, 2));
-}
-
-// ---------- helper request ----------
-function buatError(statusCode, pesan) {
-  const err = new Error(pesan);
-  err.statusCode = statusCode;
-  return err;
-}
-
-function bacaBody(req) {
-  return new Promise((resolve, reject) => {
-    let potongan = '';
-    req.on('data', (chunk) => { potongan += chunk; });
-    req.on('end', () => {
-      if (potongan === '') return resolve(null);
-      try {
-        resolve(JSON.parse(potongan));
-      } catch {
-        reject(buatError(400, 'Body request bukan JSON yang valid'));
-      }
-    });
-    req.on('error', reject);
-  });
-}
-
-// ---------- format keluaran v1 (flat) ----------
-function formatBukuV1(buku) {
+function bentukBukuV1(buku) {
   return {
     id: buku.id,
     isbn: buku.isbn,
@@ -251,332 +153,448 @@ function formatBukuV1(buku) {
   };
 }
 
-// ---------- router v1 ----------
 async function router(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const segmen = url.pathname.split('/').filter(Boolean);
 
-  if (segmen[0] !== 'v1' || segmen[1] !== 'books' || segmen.length > 3) {
-    return kirimError(res, 404, 'Endpoint tidak ditemukan (tersedia: /v1/books)');
+  if (segmen[0] !== 'books' || segmen.length > 2) {
+    return kirimError(res, 404, 'Endpoint tidak ditemukan');
   }
 
   const daftarBuku = await bacaDataBuku();
 
-  if (segmen.length === 2) {
-    if (req.method === 'GET') {
-      return kirimJSON(res, 200, daftarBuku.map(formatBukuV1));
+  if (segmen.length === 1) {
+    if (req.method !== 'GET') {
+      res.setHeader('Allow', 'GET');
+      return kirimError(res, 405, `Method ${req.method} tidak didukung`);
     }
-    res.setHeader('Allow', 'GET');
-    return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint ini`);
+    return kirimJSON(res, 200, daftarBuku.map(bentukBukuV1));
   }
 
-  const id = Number(segmen[2]);
+  const id = Number(segmen[1]);
   if (!Number.isInteger(id) || id < 1) {
     return kirimError(res, 400, 'id harus berupa bilangan bulat positif');
   }
 
-  if (req.method === 'GET') {
-    const buku = daftarBuku.find((b) => b.id === id);
-    if (!buku) return kirimError(res, 404, `Buku dengan id ${id} tidak ditemukan`);
-    return kirimJSON(res, 200, formatBukuV1(buku));
+  const buku = daftarBuku.find((b) => b.id === id);
+  if (!buku) {
+    return kirimError(res, 404, `Buku dengan id ${id} tidak ditemukan`);
   }
-
-  res.setHeader('Allow', 'GET');
-  return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint ini`);
+  return kirimJSON(res, 200, bentukBukuV1(buku));
 }
 
-// ---------- server ----------
 const server = http.createServer(async (req, res) => {
   console.log(`${new Date().toISOString()} ${req.method} ${req.url}`);
   try {
     await router(req, res);
   } catch (err) {
-    if (err.statusCode) return kirimError(res, err.statusCode, err.message);
     console.error(err);
     kirimError(res, 500, 'Terjadi kesalahan pada server');
   }
 });
 
 server.listen(PORT, () => {
-  console.log(`Server Perpusda Sulteng v1 berjalan di http://localhost:${PORT}`);
+  console.log(`Server v1 berjalan di http://localhost:${PORT}`);
 });
 ```
 
-### Langkah 2: Commit Pertama & Tag `v1.0.0`
-Pastikan `git status` **tidak** menampilkan `.env`, `node_modules/`, `data/pengguna.json`, atau `data/kunci-api.json`:
+### 0.2 Perintah Git Akbar (Push `v1` & Undang Kolaborator)
+
+1. Buat repository kosong baru di GitHub (misalnya `api-perpusda-sulteng-kelompok4`).
+2. Jalankan perintah berikut di terminal folder proyek:
 
 ```bash
 git init
-git branch -M main
+git add .gitignore package.json data/buku.json data/peminjaman.json server.js
 git status
-git add .gitignore package.json package-lock.json data/buku.json data/peminjaman.json server.js
-git commit -m "feat: inisialisasi proyek dan rilis awal API katalog Perpusda Sulteng v1"
+git commit -m "Kondisi awal v1: API katalog buku Perpusda Sulteng"
+git branch -M main
 git tag v1.0.0
-git remote add origin https://github.com/mohakbarnusantara/projek-api-kelompok-4.git
+git remote add origin https://github.com/USERNAME_AKBAR/api-perpusda-sulteng-kelompok4.git
 git push -u origin main
 git push origin v1.0.0
 ```
 
----
-
-## 4. FASE 2 — Estafet Pengembangan Menuju `v2.0.0`
-
-> **Aturan Estafet:** Anggota berikutnya **baru mulai** setelah anggota sebelumnya selesai melakukan *merge* ke `main` dan `git push origin main`. Hal ini mencegah terjadinya *merge conflict*.
+3. Di halaman GitHub repo $\rightarrow$ **Settings** $\rightarrow$ **Collaborators** $\rightarrow$ **Add people**: undang akun GitHub **Maira**, **Andhin**, **Bagus**, dan **Cuti** (pastikan semuanya menekan *Accept Invitation*).
 
 ---
 
-### Estafet 1 — MAIRA (`feat/keamanan-autentikasi`)
-**Penanggung Jawab:** Humaira Islami Risya Adam (`F5512510006`)  
-**Tugas:** Menambahkan script pendaftaran user `buat-pengguna.js` (*password hash* `scryptSync` + *salt*) dan sistem keamanan berlapis di `server.js` (API Key, Login JWT HMAC-SHA256, `wajibLogin`, `wajibPeran`).
+## TAHAP 1 — Integrasi 2 Public API dengan Resilience (Maira)
 
-#### 1. Tarik Kode Terbaru & Buat Branch
+**Tugas Maira:** Menambahkan fungsi pemanggil **Open Library API** dan **Nager.Date Public Holiday API** dengan `AbortSignal.timeout(4000)` dan mekanisme *fallback* agar server tidak crash jika API eksternal lambat/mati.
+
+### 1.1 Ambil Repo & Buat Branch
 ```bash
-git clone https://github.com/mohakbarnusantara/projek-api-kelompok-4.git
-cd projek-api-kelompok-4
-npm install
-git switch -c feat/keamanan-autentikasi
-```
-
-#### 2. Buat File `buat-pengguna.js`
-Salin file `buat-pengguna.js` dari hasil final proyek (pastikan sudah menangani file `pengguna.json` kosong sebelum `JSON.parse`):
-
-```javascript
-const crypto = require('crypto');
-const fs = require('fs');
-const path = require('path');
-
-const FILE_PENGGUNA = path.join(__dirname, 'data', 'pengguna.json');
-const PERAN_SAH = ['admin', 'member'];
-
-const [namaPengguna, kataSandi, peran, ...potonganNama] = process.argv.slice(2);
-const namaLengkap = potonganNama.join(' ') || namaPengguna;
-
-if (!namaPengguna || !kataSandi || !PERAN_SAH.includes(peran)) {
-  console.log('Cara pakai: node buat-pengguna.js <username> <password> <admin|member> [Nama Lengkap]');
-  process.exit(1);
-}
-
-let daftarPengguna = [];
-if (fs.existsSync(FILE_PENGGUNA)) {
-  const isiFile = fs.readFileSync(FILE_PENGGUNA, 'utf8').trim();
-  if (isiFile) {
-    daftarPengguna = JSON.parse(isiFile);
-  }
-}
-
-if (daftarPengguna.some((p) => p.username === namaPengguna)) {
-  console.log(`Username "${namaPengguna}" sudah terdaftar.`);
-  process.exit(1);
-}
-
-const garam = crypto.randomBytes(16).toString('hex');
-const hashSandi = crypto.scryptSync(kataSandi, garam, 32).toString('hex');
-const idBaru = daftarPengguna.length === 0 ? 1 : Math.max(...daftarPengguna.map((p) => p.id)) + 1;
-
-daftarPengguna.push({
-  id: idBaru,
-  username: namaPengguna,
-  fullName: namaLengkap,
-  role: peran,
-  salt: garam,
-  passwordHash: hashSandi
-});
-
-fs.writeFileSync(FILE_PENGGUNA, JSON.stringify(daftarPengguna, null, 2));
-console.log(`Pengguna "${namaPengguna}" (${namaLengkap}) dengan role "${peran}" berhasil dibuat.`);
-```
-
-#### 3. Tambahkan Modul Keamanan ke `server.js`
-Di `server.js`:
-* Import `const crypto = require('crypto');` dan tambahkan konstanta `FILE_KUNCI_API`, `FILE_PENGGUNA`, `RAHASIA_TOKEN = process.env.RAHASIA_TOKEN`, `MASA_BERLAKU_TOKEN = 3600` (beserta pengecekan `if (!RAHASIA_TOKEN) process.exit(1)`).
-* Tambahkan fungsi keamanan: `bacaDaftarPengguna`, `periksaKunciApi`, `bandingkanAman`, `kataSandiCocok`, `keBase64Url`, `buatTandaTangan`, `buatToken`, `bacaToken`, `ambilPenggunaDariHeader`, `wajibLogin`, `wajibPeran`, dan handler `tanganiLogin`.
-* Di awal `router(req, res)`, pasang pemeriksaan API key dan route `/login`:
-  ```javascript
-  const klien = await periksaKunciApi(req);
-  console.log(`aplikasi: ${klien.aplikasi}`);
-
-  if (segmen[0] === 'login' && segmen.length === 1) {
-    return tanganiLogin(req, res);
-  }
-  ```
-
-#### 4. Commit, Push, dan Merge ke `main`
-```bash
-git status
-git add buat-pengguna.js server.js
-git commit -m "feat: tambah sistem keamanan API key, hash password scrypt, login JWT, dan otorisasi role"
-git push -u origin feat/keamanan-autentikasi
-git switch main
-git merge feat/keamanan-autentikasi
-git push origin main
-```
-
----
-
-### Estafet 2 — AKBAR (`feat/integrasi-public-api`)
-**Penanggung Jawab:** Moh Akbar Nusantara (`F5512520037`)  
-**Tugas:** Menambahkan integrasi 2 Public API (**Open Library API** untuk metadata & auto-fill judul/penulis dari ISBN + **Nager.Date Public Holiday API** untuk cek hari libur nasional & geser tanggal jatuh tempo otomatis) beserta *timeout* 4 detik dan *fallback* agar server tahan gangguan.
-
-#### 1. Tarik Update Terbaru dari Maira & Buat Branch
-```bash
-git switch main
-git pull origin main
+git clone https://github.com/USERNAME_AKBAR/api-perpusda-sulteng-kelompok4.git
+cd api-perpusda-sulteng-kelompok4
 git switch -c feat/integrasi-public-api
 ```
 
-#### 2. Tambahkan Fungsi Integrasi 2 Public API ke `server.js`
-Sisipkan blok fungsi berikut di atas bagian `router` pada `server.js`:
-* `ambilMetadataOpenLibrary(isbn)` — memanggil `https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data` dengan `AbortSignal.timeout(4000)` dan mengembalikan `title`, `author`, `publisher`, `publishDate`, `numberOfPages` (atau objek *fallback* saat gagal).
-* `cekHariLiburNager(tanggalISO)` — memanggil `https://date.nager.at/api/v3/PublicHolidays/${tahun}/ID` dengan `AbortSignal.timeout(4000)` dan *fallback* saat gagal.
-* `hitungJatuhTempoKerja(tanggalPinjamISO, durasiHari = 7)` — menggeser tanggal jatuh tempo jika jatuh pada hari libur nasional Indonesia atau hari Minggu.
+### 1.2 Kode yang Ditambahkan Maira ke `server.js`
+Tambahkan fungsi helper waktu dan 2 Public API berikut di `server.js` (di atas `bentukBukuV1`):
 
-#### 3. Commit, Push, dan Merge ke `main`
+```javascript
+// ---------- helper waktu & normalisasi ----------
+function normalisasiIsbn(isbn) {
+  return String(isbn || '').replace(/[-\s]/g, '').trim().toUpperCase();
+}
+
+function tanggalHariIniWita() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Makassar',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+}
+
+function formatTanggalUtc(objekTanggal) {
+  const tahun = objekTanggal.getUTCFullYear();
+  const bulan = String(objekTanggal.getUTCMonth() + 1).padStart(2, '0');
+  const hari = String(objekTanggal.getUTCDate()).padStart(2, '0');
+  return `${tahun}-${bulan}-${hari}`;
+}
+
+// ---------- integrasi 2 public API dengan resilience ----------
+async function ambilMetadataOpenLibrary(isbn) {
+  const isbnBersih = normalisasiIsbn(isbn);
+  const url = `https://openlibrary.org/api/books?bibkeys=ISBN:${encodeURIComponent(isbnBersih)}&format=json&jscmd=data`;
+  console.log(`  memanggil Open Library untuk ISBN: ${isbnBersih}`);
+
+  let res;
+  try {
+    res = await fetch(url, { signal: AbortSignal.timeout(4000) });
+  } catch (err) {
+    return {
+      source: 'Open Library (Fallback)',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: `Fallback aktif: Open Library tidak dapat dihubungi (${err.message})`
+    };
+  }
+
+  if (!res.ok) {
+    return {
+      source: 'Open Library (Fallback)',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: `Fallback aktif: Open Library menjawab status ${res.status}`
+    };
+  }
+
+  const data = await res.json();
+  const info = data?.[`ISBN:${isbnBersih}`] || null;
+  if (!info) {
+    return {
+      source: 'Open Library',
+      found: false,
+      isbn: isbnBersih,
+      title: null,
+      authors: [],
+      publisher: null,
+      publishDate: null,
+      numberOfPages: null,
+      infoUrl: null,
+      note: 'ISBN belum terdaftar di Open Library (menggunakan metadata lokal)'
+    };
+  }
+
+  return {
+    source: 'Open Library',
+    found: true,
+    isbn: isbnBersih,
+    title: info.title || null,
+    authors: Array.isArray(info.authors) ? info.authors.map((a) => a.name).filter(Boolean) : [],
+    publisher: Array.isArray(info.publishers) && info.publishers.length > 0
+      ? info.publishers.map((p) => p.name).filter(Boolean).join(', ')
+      : null,
+    publishDate: info.publish_date || null,
+    numberOfPages: typeof info.number_of_pages === 'number' ? info.number_of_pages : null,
+    infoUrl: info.url || null,
+    note: 'Metadata bibliografi berhasil diperkaya dari Open Library'
+  };
+}
+
+async function cekHariLiburNager(tahun) {
+  const url = `https://date.nager.at/api/v3/PublicHolidays/${tahun}/ID`;
+  console.log(`  memanggil Nager.Date untuk kalender libur tahun: ${tahun}`);
+
+  let res;
+  try {
+    res = await fetch(url, { signal: AbortSignal.timeout(4000) });
+  } catch (err) {
+    return { berhasil: false, daftarLibur: [], catatanError: `Nager.Date gagal dihubungi (${err.message})` };
+  }
+
+  if (!res.ok) {
+    return { berhasil: false, daftarLibur: [], catatanError: `Nager.Date status ${res.status}` };
+  }
+
+  const daftarLibur = await res.json();
+  return { berhasil: true, daftarLibur: Array.isArray(daftarLibur) ? daftarLibur : [], catatanError: null };
+}
+
+async function statusLayananHariIni() {
+  const tanggal = tanggalHariIniWita();
+  const [tahun, bulan, hari] = tanggal.split('-').map(Number);
+  const hariMinggu = new Date(Date.UTC(tahun, bulan - 1, hari)).getUTCDay() === 0;
+  const hasilNager = await cekHariLiburNager(tahun);
+  const liburHariIni = hasilNager.daftarLibur.find((h) => h.date === tanggal) || null;
+  const isOpen = !hariMinggu && !liburHariIni;
+
+  let note = 'Buka layanan normal Perpusda Sulteng (08.00 - 16.00 WITA)';
+  if (!hasilNager.berhasil) {
+    note = `Jadwal lokal (Fallback aktif: ${hasilNager.catatanError})`;
+  } else if (liburHariIni) {
+    note = `Tutup layanan karena Libur Nasional: ${liburHariIni.localName}`;
+  } else if (hariMinggu) {
+    note = 'Tutup layanan rutin hari Minggu';
+  }
+
+  return {
+    date: tanggal,
+    timezone: 'Asia/Makassar (WITA)',
+    isOpen,
+    isSunday: hariMinggu,
+    isNationalHoliday: Boolean(liburHariIni),
+    holidayName: liburHariIni ? liburHariIni.localName : null,
+    source: hasilNager.berhasil ? 'Nager.Date Public Holiday API' : 'Fallback Kalender Lokal',
+    note
+  };
+}
+
+async function hitungJatuhTempoKerja(tanggalPinjam) {
+  const [thn, bln, hr] = tanggalPinjam.split('-').map(Number);
+  const kandidat = new Date(Date.UTC(thn, bln - 1, hr));
+  kandidat.setUTCDate(kandidat.getUTCDate() + 7);
+
+  const cacheTahun = new Map();
+  let adaFallback = false;
+  let alasanFallback = '';
+
+  async function liburTahun(y) {
+    if (!cacheTahun.has(y)) {
+      const h = await cekHariLiburNager(y);
+      if (!h.berhasil) { adaFallback = true; alasanFallback = h.catatanError; }
+      cacheTahun.set(y, h.daftarLibur);
+    }
+    return cacheTahun.get(y);
+  }
+
+  const alasanGeser = [];
+  for (let i = 0; i < 30; i++) {
+    const tglStr = formatTanggalUtc(kandidat);
+    const libur = (await liburTahun(kandidat.getUTCFullYear())).find((h) => h.date === tglStr);
+    if (libur) {
+      alasanGeser.push(`${tglStr} (${libur.localName})`);
+      kandidat.setUTCDate(kandidat.getUTCDate() + 1);
+      continue;
+    }
+    if (kandidat.getUTCDay() === 0) {
+      alasanGeser.push(`${tglStr} (Hari Minggu)`);
+      kandidat.setUTCDate(kandidat.getUTCDate() + 1);
+      continue;
+    }
+    break;
+  }
+
+  return {
+    dueDate: formatTanggalUtc(kandidat),
+    holidayAdjusted: alasanGeser.length > 0,
+    holidayNote: alasanGeser.length > 0
+      ? `Jatuh tempo digeser otomatis melewati: ${alasanGeser.join(', ')}`
+      : (adaFallback ? `Kalender lokal (Fallback: ${alasanFallback})` : 'Jatuh tempo jatuh pada hari layanan Perpusda Sulteng')
+  };
+}
+```
+
+### 1.3 Commit & Merge ke `main` (Maira)
 ```bash
 git add server.js
-git commit -m "feat: integrasi Open Library API dan Nager.Date Holiday API dengan timeout dan fallback"
+git commit -m "Tambah integrasi Open Library dan Nager.Date dengan timeout serta fallback"
 git push -u origin feat/integrasi-public-api
-git switch main
+git checkout main
 git merge feat/integrasi-public-api
 git push origin main
 ```
 
 ---
 
-### Estafet 3 — BAGUS (`feat/rest-versioning`)
-**Penanggung Jawab:** Bagus Aldy Putra (`F5512510009`)  
-**Tugas:** Membangun logika bisnis bersama (`periksaDataBuku`, `tambahDataBuku` dengan auto-fill ISBN, `tambahDataPeminjaman`), penerjemah `bentukKeluarBuku` (*breaking change* `/v2`), seluruh endpoint CRUD `/v2/books` (beserta filter `?title=`, `?isbn=`, `?category=`), CRUD relasi `/v2/loans` (otomatisasi stok & jatuh tempo), serta menyisipkan header `Sunset` pada `/v1/books`.
+## TAHAP 2 — Keamanan Berlapis & Autentikasi (Andhin)
 
-#### 1. Tarik Update Terbaru & Buat Branch
+**Tugas Andhin:** Membuat `buat-pengguna.js`, menambahkan validasi `x-api-key`, `POST /login` (JWT `HS256`), serta middleware `wajibLogin` dan `wajibPeran`.
+
+### 2.1 Tarik Perubahan Terbaru & Buat Branch
 ```bash
-git clone https://github.com/mohakbarnusantara/projek-api-kelompok-4.git
-cd projek-api-kelompok-4
-npm install
+git clone https://github.com/USERNAME_AKBAR/api-perpusda-sulteng-kelompok4.git
+cd api-perpusda-sulteng-kelompok4
+git checkout main
+git pull origin main
+git switch -c feat/keamanan-autentikasi
+```
+
+### 2.2 File Baru & Konfigurasi Lokal Andhin
+1. Buat file **`buat-pengguna.js`** (akan di-commit ke Git) — memakai `crypto.randomBytes(16)` + `crypto.scryptSync`, serta aman jika `data/pengguna.json` kosong. *(Salin lengkap dari `buat-pengguna.js` proyek).*
+2. Buat file lokal **`.env`** dan **`data/kunci-api.json`** (TIDAK di-commit karena masuk `.gitignore`), lalu daftarkan 2 akun awal:
+```bash
+node buat-pengguna.js pustakawan1 sulteng2026 admin "Pustakawan Utama Perpusda"
+node buat-pengguna.js F5512520037 kaili2026 member "Moh Akbar Nusantara"
+```
+
+### 2.3 Kode yang Ditambahkan Andhin ke `server.js`
+1. Di bagian atas `server.js`, impor `crypto` dan baca `RAHASIA_TOKEN` dari `.env`:
+```javascript
+const crypto = require('crypto');
+const RAHASIA_TOKEN = process.env.RAHASIA_TOKEN;
+const MASA_TOKEN = 3600;
+if (!RAHASIA_TOKEN) {
+  console.error('RAHASIA_TOKEN belum diatur. Jalankan: node --watch --env-file=.env server.js');
+  process.exit(1);
+}
+const FILE_PENGGUNA = path.join(__dirname, 'data', 'pengguna.json');
+const FILE_KUNCI_API = path.join(__dirname, 'data', 'kunci-api.json');
+```
+2. Tambahkan fungsi keamanan (`periksaKunciApi`, `bandingkanAman`, `passwordCocok`, `keBase64Url`, `tandaTangan`, `buatToken`, `bacaToken`, `bacaPengguna`, `wajibLogin`, `wajibPeran`) dan handler `tanganiLogin` di `server.js`.
+3. Pasang `await periksaKunciApi(req)` dan route `POST /login` di awal fungsi `router`.
+
+### 2.4 Commit & Merge ke `main` (Andhin)
+Pastikan `.env`, `data/pengguna.json`, dan `data/kunci-api.json` **tidak** muncul di `git status`!
+```bash
+git status
+git add buat-pengguna.js server.js
+git commit -m "Tambah buat-pengguna.js, validasi x-api-key, login JWT HS256, dan middleware role"
+git push -u origin feat/keamanan-autentikasi
+git checkout main
+git pull origin main
+git merge feat/keamanan-autentikasi
+git push origin main
+```
+
+---
+
+## TAHAP 3 — REST `/v2` Berelasi & Deprecation `/v1` (Akbar)
+
+**Tugas Akbar:** Mengembangkan endpoint `/v2/books` (filter `?title=`, `?isbn=`, `?category=`, `openLibraryReference`, auto-fill dari Open Library) dan `/v2/loans` (otomatisasi stok & jatuh tempo Nager.Date + isolasi kepemilikan `member`), serta memindahkan `/books` lama menjadi `/v1/books` dengan header `Sunset`.
+
+### 3.1 Tarik Perubahan Terbaru & Buat Branch
+```bash
+git checkout main
+git pull origin main
 git switch -c feat/rest-versioning
 ```
-*(Jika sudah pernah clone sebelumnya, cukup `git switch main && git pull origin main && git switch -c feat/rest-versioning`.)*
 
-#### 2. Perbarui `server.js`
-Tambahkan bagian REST `/v2` dan versioning `/v1` dari kode final proyek:
-* Konstanta `TANGGAL_V1_BERAKHIR = '2027-06-30T00:00:00Z'`.
-* Fungsi logika bersama: `periksaDataBuku`, `tambahDataBuku`, `tambahDataPeminjaman`.
-* Fungsi penerjemah versi: `bentukKeluarBuku` (format flat untuk `/v1` dan nested `inventory` + `externalMetadata` untuk `/v2`).
-* Handler REST lengkap: `tanganiDaftarBuku` (filter `title`, `isbn`, `category` + status layanan Nager.Date + referensi Open Library), `tanganiDetailBuku`, `tanganiTambahBuku` (`admin`), `tanganiUbahBuku` (`admin`), `tanganiHapusBuku` (`admin`), dan `tanganiPeminjaman` (`/v2/loans` dengan pembatasan role & relasi stok).
-* Perbarui `router(req, res)` agar melayani `/v1/books` (dengan header `Sunset`) dan `/v2/books` serta `/v2/loans` secara berdampingan.
+### 3.2 Perubahan di `server.js` oleh Akbar
+1. Tambahkan konstanta `TANGGAL_V1_BERAKHIR = '2027-06-30T00:00:00Z'` dan `FILE_PEMINJAMAN = path.join(__dirname, 'data', 'peminjaman.json')`.
+2. Tambahkan `bentukBukuV2`, `siapkanDataBukuBersih`, `tambahDataBuku`, `ubahDataBuku`, `hapusDataBuku`, `tambahDataPeminjaman`, `kembalikanDataPeminjaman`, `hapusDataPeminjaman`, `saringKoleksiBuku`.
+3. Tambahkan handler `tanganiBukuV1`, `daftarBukuV2`, `detailBukuV2`, `tambahBukuV2`, `ubahBukuV2`, `hapusBukuV2`, serta 5 handler `PeminjamanV2`.
+4. Perbarui `router` agar semua endpoint REST wajib diawali `/v1` atau `/v2`, serta menyisipkan `res.setHeader('Sunset', new Date(TANGGAL_V1_BERAKHIR).toUTCString())` untuk `/v1`.
 
-#### 3. Kembalikan Data Uji (Jika Berubah), Commit, Push, dan Merge ke `main`
+### 3.3 Commit & Merge ke `main` (Akbar)
 ```bash
-git restore data/buku.json data/peminjaman.json
 git add server.js
-git commit -m "feat: implementasi REST v2 books-loans berelasi, filter title/isbn, dan header Sunset v1"
+git commit -m "Tambah REST /v2/books, /v2/loans berelasi, dan header Sunset pada /v1/books"
 git push -u origin feat/rest-versioning
-git switch main
+git checkout main
+git pull origin main
 git merge feat/rest-versioning
 git push origin main
 ```
 
 ---
 
-### Estafet 4 — ANDHIN (`feat/graphql-client-konsol`)
-**Penanggung Jawab:** Andhin Anggraini Bantulu (`F5512510010`)  
-**Tugas:** Menambahkan endpoint `POST /graphql` (*schema*, *query* dengan argumen pencarian, relasi dua arah `Book.loans` & `Loan.book`, serta *mutation* terproteksi `createLoan` & `addBook`) pada `server.js`, serta memasukkan file `client-konsol.js` yang sudah mendukung API Key, login, token, penolakan langsung menu tambah buku non-admin, dan auto-fill penulis dari ISBN.
+## TAHAP 4 — GraphQL & Client Console (Bagus)
 
-#### 1. Tarik Update Terbaru & Buat Branch
+**Tugas Bagus:** Memasang `graphql@16`, membangun endpoint `POST /graphql` (query, related data, privasi `loans`, mutation terproteksi), dan membuat aplikasi client terminal `client-konsol.js`.
+
+### 4.1 Tarik Perubahan Terbaru, Buat Branch, & Install `graphql@16`
 ```bash
-git clone https://github.com/mohakbarnusantara/projek-api-kelompok-4.git
-cd projek-api-kelompok-4
-npm install
+git clone https://github.com/USERNAME_AKBAR/api-perpusda-sulteng-kelompok4.git
+cd api-perpusda-sulteng-kelompok4
+git checkout main
+git pull origin main
 git switch -c feat/graphql-client-konsol
+npm install graphql@16
 ```
 
-#### 2. Perbarui `server.js` & Tambahkan `client-konsol.js`
-* **Pada `server.js`:**
-  * Import `const { buildSchema, graphql } = require('graphql');`.
-  * Tambahkan `skemaGraphQL`, fungsi pelengkap relasi (`lengkapiBukuGraphQL`, `lengkapiPeminjamanGraphQL`), `resolverGraphQL`, dan `tanganiGraphQL` (meneruskan `contextValue: { pengguna }`).
-  * Daftarkan route `/graphql` di dalam `router(req, res)`.
-  * *(Tips praktis: pada titik ini, isi `server.js` sudah sama persis dengan `server.js` final yang telah selesai diuji pada proyek Antigravity!)*
-* **Tambahkan file `client-konsol.js`** dari hasil final proyek kalian.
+### 4.2 Perubahan di `server.js` & File Baru `client-konsol.js` (Bagus)
+1. Impor `{ buildSchema, graphql } = require('graphql')` di `server.js`.
+2. Tambahkan `schema`, `saringPeminjamanUntukPengguna`, `lengkapiPeminjaman`, `lengkapiBuku`, `resolver` (`books`, `book`, `loans`, `createLoan`, `addBook`), dan `tanganiGraphQL`, lalu daftarkan `/graphql` pada `router`.
+3. Perbarui `package.json` (`scripts.start`, `scripts.dev`, `scripts.client`).
+4. Buat file **`client-konsol.js`** yang mendukung `x-api-key`, `POST /login`, Bearer token, pencarian katalog, peminjaman, dan validasi awal Menu 5 (tolak `401`/`403` tanpa meminta input buku).
 
-#### 3. Commit, Push, dan Merge ke `main`
+### 4.3 Commit & Merge ke `main` (Bagus)
 ```bash
-git restore data/buku.json data/peminjaman.json
-git add server.js client-konsol.js
-git commit -m "feat: tambah endpoint GraphQL dengan relasi data dan perbarui client-konsol"
+git add package.json package-lock.json server.js client-konsol.js
+git commit -m "Tambah endpoint POST /graphql terproteksi dan aplikasi client-konsol.js"
 git push -u origin feat/graphql-client-konsol
-git switch main
+git checkout main
+git pull origin main
 git merge feat/graphql-client-konsol
 git push origin main
 ```
 
 ---
 
-### Estafet 5 — CUTI (`docs/openapi-testing`)
-**Penanggung Jawab:** Cut Safira (`F5512510022`)  
-**Tugas:** Menambahkan dokumentasi OpenAPI 3.0.3 (`openapi.yaml` yang lolos Swagger Editor tanpa error), koleksi pengujian otomatis Postman (`postman_collection.json`), dan panduan proyek (`README.md`).
+## TAHAP 5 — Dokumentasi OpenAPI, Pengujian Postman, & Tag Rilis `v2.0.0` (Cuti)
 
-#### 1. Tarik Update Terbaru & Buat Branch
+**Tugas Cuti:** Menyusun kontrak `openapi.yaml` (OpenAPI 3.0.3), koleksi pengujian otomatis `postman_collection.json` (positif & negatif), `README.md`, serta memberi tag rilis akhir `v2.0.0`.
+
+### 5.1 Tarik Perubahan Terbaru & Buat Branch
 ```bash
-git clone https://github.com/mohakbarnusantara/projek-api-kelompok-4.git
-cd projek-api-kelompok-4
-npm install
+git clone https://github.com/USERNAME_AKBAR/api-perpusda-sulteng-kelompok4.git
+cd api-perpusda-sulteng-kelompok4
+git checkout main
+git pull origin main
 git switch -c docs/openapi-testing
 ```
 
-#### 2. Tambahkan 3 File Dokumentasi & Pengujian Final
-Salin ketiga file final dari folder proyek yang sudah lulus uji:
-1. **`openapi.yaml`** — Pastikan sudah diverifikasi ulang di `https://editor.swagger.io/` tanpa satu pun error dan endpoint `/v1/...` bertanda `deprecated: true`.
-2. **`postman_collection.json`** — Pastikan seluruh test case (positif & negatif) lulus 100% ketika dijalankan berulang kali lewat Postman Collection Runner.
-3. **`README.md`** — Pastikan memuat panduan instalasi (`npm install`), contoh file `.env`, `data/kunci-api.json`, cara menjalankan `node buat-pengguna.js`, cara menjalankan `node --watch --env-file=.env server.js`, daftar versi API (`/v1` & `/v2`), serta tanggal berakhirnya `/v1`.
+### 5.2 File yang Ditambahkan Cuti
+1. **`openapi.yaml`** — Dokumentasi OpenAPI 3.0.3 (`/login`, `/v2/books`, `/v2/books/{id}`, `/v2/loans`, `/v2/loans/{id}`, `/v1/books` & `/v1/books/{id}` bertanda `deprecated: true`, serta `ApiKeyAuth` + `BearerAuth`).
+2. **`postman_collection.json`** — Koleksi Postman lengkap (44 request: `TC1`–`TC10` *idempotent*, 25 skenario negatif/error `400`/`401`/`403`/`404`/`405`, serta 8 skenario GraphQL).
+3. **`README.md`** — Panduan setup `.env`, `data/kunci-api.json`, `buat-pengguna.js`, cara menjalankan server, dan matriks keamanan.
 
-#### 3. Commit, Push, dan Merge ke `main`
+### 5.3 Uji Akhir, Commit, Merge ke `main`, & Tag Rilis `v2.0.0` (Cuti)
+1. Uji `openapi.yaml` di `https://editor.swagger.io` (pastikan bebas error, lalu screenshot untuk laporan).
+2. Jalankan server (`node --watch --env-file=.env server.js`) lalu jalankan **Collection Runner** di Postman menggunakan `postman_collection.json` (pastikan semua lolos).
+3. Pastikan `data/buku.json` dan `data/peminjaman.json` bersih seperti awal, lalu commit, merge, dan beri tag:
+
 ```bash
+git restore data/buku.json data/peminjaman.json
 git add openapi.yaml postman_collection.json README.md
-git commit -m "docs: tambah dokumentasi OpenAPI 3.0, Postman test collection, dan README"
+git commit -m "Tambah dokumentasi OpenAPI 3.0.3, koleksi Postman lengkap, dan README"
 git push -u origin docs/openapi-testing
-git switch main
-git merge docs/openapi-testing
-git push origin main
-```
-
----
-
-## 5. FASE 3 — Finalisasi & Pemberian Tag Rilis `v2.0.0`
-
-Setelah seluruh 5 *branch* tergabung ke `main`, lakukan pengecekan akhir dan pasang tag rilis **`v2.0.0`** (dilakukan oleh Akbar atau Cuti):
-
-```bash
-git switch main
+git checkout main
 git pull origin main
-git status
-```
-
-Pastikan output berakhir dengan `nothing to commit, working tree clean`. Lalu buat dan kirim tag rilis akhir:
-
-```bash
+git merge docs/openapi-testing
 git tag v2.0.0
+git push origin main
 git push origin v2.0.0
 ```
 
-### Mengambil Bukti Screenshot untuk Laporan Bab 7
-Jalankan perintah berikut di terminal untuk di-*screenshot* dan dilampirkan pada **Bab 7 Laporan Pengembangan Proyek**:
+---
+
+## Verifikasi Akhir Sebelum Demo & Pengumpulan Laporan
+
+Jalankan perintah berikut untuk mengambil screenshot riwayat Git (wajib masuk Laporan Bab 7 & Bab 9):
 
 ```bash
 git log --oneline --graph --all
-git tag -l
+git tag
 ```
 
-Periksa halaman repository di GitHub untuk memastikan:
-1. Tidak ada file `.env`, `node_modules/`, `data/pengguna.json`, dan `data/kunci-api.json`.
-2. Tab **Commits** menampilkan riwayat commit dari **kelima nama anggota** (Akbar, Maira, Bagus, Andhin, Cuti).
-3. Tab **Tags** menampilkan **`v1.0.0`** dan **`v2.0.0`**.
-
----
-
-## 6. Checklist Penguasaan Materi Wawancara per Anggota
-
-| Anggota | Bagian Kode yang Wajib Dikuasai Saat Wawancara |
-| :--- | :--- |
-| **Moh Akbar Nusantara (`F5512520037`)** | Alur `fetch` + `AbortSignal.timeout(4000)`, perbedaan *network error* vs *HTTP error*, cara kerja *fallback* Open Library & Nager.Date, serta manajemen tag `v1.0.0` & `v2.0.0`. |
-| **Humaira Islami Risya Adam (`F5512510006`)** | Cara kerja `crypto.scryptSync` + *salt* di `buat-pengguna.js`, `crypto.timingSafeEqual`, struktur JWT `HS256` (`header.payload.signature`), serta perbedaan `401` dan `403`. |
-| **Bagus Aldy Putra (`F5512510009`)** | Routing manual `http.createServer` tanpa framework, filter query `?title=` & `?isbn=`, relasi pengurangan/penambahan stok pada `/v2/loans`, *breaking change* `/v1` vs `/v2`, dan header `Sunset`. |
-| **Andhin Anggraini Bantulu (`F5512510010`)** | Cara GraphQL mengatasi *over-fetching* dan *under-fetching*, *resolver* relasi dua arah `Book.loans` & `Loan.book`, pengiriman `contextValue` ke *mutation*, dan alur autentikasi `client-konsol.js`. |
-| **Cut Safira (`F5512510022`)** | Struktur dokumen `openapi.yaml` (`paths`, `components.schemas`, `securitySchemes`, `deprecated`), cara kerja Pre-request & Post-response `pm.test` di Postman, serta bukti kesesuaian dokumentasi dengan hasil Collection Runner. |
+Pastikan pada output `git log`:
+- Kelima nama anggota (**Akbar**, **Maira**, **Andhin**, **Bagus**, **Cuti**) tercatat sebagai pembuat commit.
+- Seluruh branch sudah tergabung ke `main` dan tag `v1.0.0` serta `v2.0.0` tampil.
+- File `.env`, `data/pengguna.json`, `data/kunci-api.json`, dan `node_modules/` **tidak ada** di GitHub.
