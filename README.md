@@ -1,8 +1,16 @@
 # Modul Alur Pengerjaan Proyek Kelompok 4 (Panduan Tempel & Ganti Baris demi Baris)
 
-Repository GitHub Kelompok 4: `https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4.git`
+**Kelompok:** Kelompok 4 — Mata Kuliah Rekayasa API (F09252013)  
+**Repository GitHub:** `https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4.git`
 
-Panduan ini dirancang seperti **Modul Praktikum** agar setiap anggota (**Akbar**, **Maira**, **Andhin**, **Bagus**, **Cuti**) tahu persis:
+### Daftar Anggota Kelompok 4
+1. **Maira** — `HUMAIRA ISLAMI RISYA ADAM` (`F5512510006`)
+2. **Akbar** — `MOH AKBAR NUSANTARA` (`F5512520037`)
+3. **Bagus** — `BAGUS ALDY PUTRA` (`F5512510009`)
+4. **Andhin** — `ANDHIN ANGGRAINI BANTULU` (`F5512510010`)
+5. **Cuti** — `CUT SAFIRA` (`F5512510022`)
+
+Panduan ini dirancang seperti **Modul Praktikum** agar setiap anggota (**Maira**, **Akbar**, **Bagus**, **Andhin**, **Cuti**) tahu persis:
 1. **Di atas / di bawah baris komentar apa** sebuah kode harus ditempel, atau **bagian mana sampai mana** yang harus dihapus dan diganti.
 2. **Kode utuh `server.js` pada akhir setiap tahap**, sehingga jika anggota ragu saat menyisipkan potongan kode, ia cukup menyalin bagian **"Kode Utuh `server.js` Hasil Akhir Tahap Ini"** dan `git diff` tetap hanya mencatat bagian miliknya.
 
@@ -32,7 +40,7 @@ git config --global user.email "email-github-anda@contoh.com"
 
 # TAHAP 0 — Inisialisasi Proyek `v1` & Repository GitHub (Akbar)
 
-Pada tahap ini **Akbar** membuat 5 file awal di folder proyek kosong lalu mengunggahnya ke GitHub sebagai versi `v1.0.0`.
+Pada tahap ini **Akbar** membuat 5 file awal di folder proyek kosong (termasuk 5 baris `console.log` identitas seluruh anggota kelompok di paling atas `server.js`) lalu mengunggahnya ke GitHub sebagai versi `v1.0.0`.
 
 ### Langkah 1 — Buat File `.gitignore` (sejajar dengan `server.js`)
 ```text
@@ -157,6 +165,12 @@ data/kunci-api.json
 
 ### Langkah 5 — Buat File `server.js` (Kondisi Awal `v1`)
 ```javascript
+console.log('HUMAIRA ISLAMI RISYA ADAM  || F5512510006');
+console.log('BAGUS ALDY PUTRA           || F5512510009');
+console.log('ANDHIN ANGGRAINI BANTULU   || F5512510010');
+console.log('CUT SAFIRA                 || F5512510022');
+console.log('MOH AKBAR NUSANTARA        || F5512520037');
+
 const http = require('http');
 const fs = require('fs/promises');
 const path = require('path');
@@ -183,7 +197,6 @@ function kirimJSON(res, statusCode, data) {
 function kirimError(res, statusCode, pesan) {
   kirimJSON(res, statusCode, { error: pesan });
 }
-
 
 // ---------- helper data ----------
 async function bacaDataBuku() {
@@ -268,7 +281,7 @@ git remote add origin https://github.com/mohakbarnusantara/project-base-2-api-ke
 git push -u origin main
 git push origin v1.0.0
 ```
-> Setelah push selesai, buka `https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4/settings/access` lalu undang akun GitHub **Maira**, **Andhin**, **Bagus**, dan **Cuti**.
+> Setelah push selesai, buka `https://github.com/mohakbarnusantara/project-base-2-api-kelompok-4/settings/access` lalu undang akun GitHub **Maira**, **Bagus**, **Andhin**, dan **Cuti**.
 
 ---
 
@@ -294,11 +307,10 @@ git switch -c feat/integrasi-public-api
    // ---------- penerjemah bentuk versi (/v1 vs /v2) ----------
    function bentukBukuV1(buku) {
    ```
-3. **Tempelkan kode berikut TEPAT DI ATAS baris `// ---------- penerjemah bentuk versi (/v1 vs /v2) ----------`** (yakni di antara kurung kurawal penutup `bacaDataBuku` dan `// ---------- penerjemah bentuk versi (/v1 vs /v2) ----------`):
+3. **Tempelkan kode berikut TEPAT DI ATAS baris `// ---------- penerjemah bentuk versi (/v1 vs /v2) ----------`**:
 
 ```javascript
 // ---------- helper request & waktu ----------
-
 function normalisasiIsbn(isbn) {
   return String(isbn || '').replace(/[-\s]/g, '').trim().toUpperCase();
 }
@@ -318,7 +330,6 @@ function formatTanggalUtc(objekTanggal) {
   const hari = String(objekTanggal.getUTCDate()).padStart(2, '0');
   return `${tahun}-${bulan}-${hari}`;
 }
-
 
 // ---------- integrasi 2 public API dengan resilience ----------
 async function ambilMetadataOpenLibrary(isbn) {
@@ -561,13 +572,18 @@ async function hitungJatuhTempoKerja(tanggalPinjam) {
     holidayNote
   };
 }
-
 ```
 
 ### (Alternatif Anti-Bingung Maira) Kode Utuh `server.js` Hasil Akhir Tahap 1
 Jika Maira ingin memastikan posisi barisnya 100% tepat, Maira dapat langsung mengganti seluruh isi `server.js` dengan kode utuh Tahap 1 berikut:
 
 ```javascript
+console.log('HUMAIRA ISLAMI RISYA ADAM  || F5512510006');
+console.log('BAGUS ALDY PUTRA           || F5512510009');
+console.log('ANDHIN ANGGRAINI BANTULU   || F5512510010');
+console.log('CUT SAFIRA                 || F5512510022');
+console.log('MOH AKBAR NUSANTARA        || F5512520037');
+
 const http = require('http');
 const fs = require('fs/promises');
 const path = require('path');
@@ -595,7 +611,6 @@ function kirimError(res, statusCode, pesan) {
   kirimJSON(res, statusCode, { error: pesan });
 }
 
-
 // ---------- helper data ----------
 async function bacaDataBuku() {
   const isi = (await fs.readFile(FILE_BUKU, 'utf8')).trim();
@@ -603,7 +618,6 @@ async function bacaDataBuku() {
 }
 
 // ---------- helper request & waktu ----------
-
 function normalisasiIsbn(isbn) {
   return String(isbn || '').replace(/[-\s]/g, '').trim().toUpperCase();
 }
@@ -623,7 +637,6 @@ function formatTanggalUtc(objekTanggal) {
   const hari = String(objekTanggal.getUTCDate()).padStart(2, '0');
   return `${tahun}-${bulan}-${hari}`;
 }
-
 
 // ---------- integrasi 2 public API dengan resilience ----------
 async function ambilMetadataOpenLibrary(isbn) {
@@ -866,7 +879,6 @@ async function hitungJatuhTempoKerja(tanggalPinjam) {
     holidayNote
   };
 }
-
 
 // ---------- penerjemah bentuk versi (/v1 vs /v2) ----------
 function bentukBukuV1(buku) {
@@ -959,8 +971,6 @@ git switch -c feat/keamanan-autentikasi
 ```
 
 ### Langkah 2 — Buat File Baru `buat-pengguna.js` (Sejajar dengan `server.js`)
-Buat file baru bernama `buat-pengguna.js` lalu tempelkan seluruh kode berikut:
-
 ```javascript
 const crypto = require('crypto');
 const fs = require('fs');
@@ -1021,15 +1031,15 @@ console.log(`Pengguna ${username} (${fullName}) dengan role ${role} berhasil dib
 ```
 
 ### Langkah 3 — Buat File Lokal `.env`, `data/kunci-api.json`, dan Daftarkan Akun
-*(Catatan: Ketiga file lokal di langkah ini sudah otomatis diabaikan oleh `.gitignore` sehingga tidak akan ikut ke GitHub. Anggota lain juga wajib membuat ketiga file ini di laptopnya saat akan menjalankan server).*
+*(Ketiga file lokal ini otomatis diabaikan oleh `.gitignore` sehingga tidak ikut ke GitHub).*
 
-1. Buat file **`.env`** (sejajar dengan `server.js`):
+1. File **`.env`** (sejajar dengan `server.js`):
 ```env
 PORT=3000
 RAHASIA_TOKEN=kunci-rahasia-perpusda-sulawesi-tengah-2026-aman
 ```
 
-2. Buat file **`data/kunci-api.json`** (di dalam folder `data/`):
+2. File **`data/kunci-api.json`** (di dalam folder `data/`):
 ```json
 [
   { "aplikasi": "Katalog Web Perpusda Sulteng", "kunci": "perpusda-sulteng-web-2026" },
@@ -1046,9 +1056,15 @@ node buat-pengguna.js F5512520037 kaili2026 member "Moh Akbar Nusantara"
 ### Langkah 4 — Perubahan pada `server.js` oleh Akbar (5 Titik Jelas)
 
 #### Titik 1: Ganti Bagian Kepala `server.js` (Konfigurasi & Konstanta)
-* **Hapus** bagian paling atas `server.js` mulai dari baris pertama `const http = require('http');` **sampai tepat di atas** baris `// ---------- helper respons ----------`.
-* **Gantikan** dengan kode berikut:
+* **Hapus** bagian paling atas `server.js` mulai dari baris ke-6 `const http = require('http');` (di bawah 5 baris `console.log` nama anggota) **sampai tepat di atas** baris `// ---------- helper respons ----------`.
+* **Gantikan** (tetap pertahankan 5 baris `console.log` di paling atas) dengan kode berikut:
 ```javascript
+console.log('HUMAIRA ISLAMI RISYA ADAM  || F5512510006');
+console.log('BAGUS ALDY PUTRA           || F5512510009');
+console.log('ANDHIN ANGGRAINI BANTULU   || F5512510010');
+console.log('CUT SAFIRA                 || F5512510022');
+console.log('MOH AKBAR NUSANTARA        || F5512520037');
+
 const http = require('http');
 const fs = require('fs/promises');
 const path = require('path');
@@ -1075,21 +1091,11 @@ console.log('==============================================================');
 console.log('API Layanan Katalog & Peminjaman Buku — Perpusda Sulteng');
 console.log('Kelompok 4 — Mata Kuliah Rekayasa API (F09252013)');
 console.log('==============================================================');
-
 ```
 
 #### Titik 2: Ganti Bagian `// ---------- helper data ----------` dan Tambahkan `buatError` & `bacaBody`
-* **Cari** bagian `// ---------- helper data ----------` yang berisi `bacaDataBuku` lama, sampai baris `// ---------- helper request & waktu ----------`:
-  ```javascript
-  // ---------- helper data ----------
-  async function bacaDataBuku() {
-    const isi = (await fs.readFile(FILE_BUKU, 'utf8')).trim();
-    return isi ? JSON.parse(isi) : [];
-  }
-
-  // ---------- helper request & waktu ----------
-  ```
-* **Gantikan** blok tersebut dengan kode berikut (sehingga `buatError` dan `bacaBody` berada tepat di atas `normalisasiIsbn`):
+* **Hapus** dari `// ---------- helper data ----------` sampai tepat di atas `function normalisasiIsbn`.
+* **Gantikan** dengan kode berikut:
 ```javascript
 // ---------- helper data ----------
 async function bacaJsonArrayAman(lokasiFile, namaFileLog) {
@@ -1133,7 +1139,6 @@ async function bacaDataKunciApi() {
   return bacaJsonArrayAman(FILE_KUNCI_API, 'kunci-api.json');
 }
 
-
 // ---------- helper request & waktu ----------
 function buatError(statusCode, pesan) {
   const err = new Error(pesan);
@@ -1161,8 +1166,6 @@ function bacaBody(req) {
 ```
 
 #### Titik 3: Sisipkan Fungsi Keamanan Tepat di Atas `// ---------- integrasi 2 public API dengan resilience ----------`
-* **Cari** baris komentar `// ---------- integrasi 2 public API dengan resilience ----------`.
-* **Tempelkan** kode keamanan berikut **TEPAT DI ATAS** baris `// ---------- integrasi 2 public API dengan resilience ----------`:
 ```javascript
 // ---------- keamanan (Lapis 1: API Key, Lapis 2: JWT, Lapis 3: Role) ----------
 async function periksaKunciApi(req) {
@@ -1264,12 +1267,9 @@ function wajibPeran(pengguna, daftarPeranDiizinkan) {
   }
   return pengguna;
 }
-
 ```
 
 #### Titik 4: Sisipkan Handler `tanganiLogin` Tepat di Atas `// ---------- router ----------`
-* **Cari** baris komentar `// ---------- router ----------`.
-* **Tempelkan** kode berikut **TEPAT DI ATAS** baris `// ---------- router ----------`:
 ```javascript
 // ---------- handler REST ----------
 async function tanganiLogin(req, res) {
@@ -1305,9 +1305,7 @@ async function tanganiLogin(req, res) {
 }
 ```
 
-#### Titik 5: Ganti Bagian `router` (Tambah `periksaKunciApi` & `/login`) dan Blok `catch` pada `server`
-* **Cari** dari baris `// ---------- router ----------` **sampai baris paling bawah file `server.js`**.
-* **Gantikan** dengan kode berikut:
+#### Titik 5: Ganti Bagian `router` & `server` (mulai `// ---------- router ----------` sampai akhir file)
 ```javascript
 // ---------- router ----------
 async function router(req, res) {
@@ -1373,9 +1371,13 @@ server.listen(PORT, () => {
 ```
 
 ### (Alternatif Anti-Bingung Akbar) Kode Utuh `server.js` Hasil Akhir Tahap 2
-Jika Akbar ingin langsung menempel tanpa takut salah baris, cukup salin dan ganti seluruh isi `server.js` dengan kode utuh Tahap 2 berikut:
-
 ```javascript
+console.log('HUMAIRA ISLAMI RISYA ADAM  || F5512510006');
+console.log('BAGUS ALDY PUTRA           || F5512510009');
+console.log('ANDHIN ANGGRAINI BANTULU   || F5512510010');
+console.log('CUT SAFIRA                 || F5512510022');
+console.log('MOH AKBAR NUSANTARA        || F5512520037');
+
 const http = require('http');
 const fs = require('fs/promises');
 const path = require('path');
@@ -1403,7 +1405,6 @@ console.log('API Layanan Katalog & Peminjaman Buku — Perpusda Sulteng');
 console.log('Kelompok 4 — Mata Kuliah Rekayasa API (F09252013)');
 console.log('==============================================================');
 
-
 // ---------- helper respons ----------
 function kirimJSON(res, statusCode, data) {
   const body = JSON.stringify(data);
@@ -1417,7 +1418,6 @@ function kirimJSON(res, statusCode, data) {
 function kirimError(res, statusCode, pesan) {
   kirimJSON(res, statusCode, { error: pesan });
 }
-
 
 // ---------- helper data ----------
 async function bacaJsonArrayAman(lokasiFile, namaFileLog) {
@@ -1461,7 +1461,6 @@ async function bacaDataKunciApi() {
   return bacaJsonArrayAman(FILE_KUNCI_API, 'kunci-api.json');
 }
 
-
 // ---------- helper request & waktu ----------
 function buatError(statusCode, pesan) {
   const err = new Error(pesan);
@@ -1487,7 +1486,6 @@ function bacaBody(req) {
   });
 }
 
-
 function normalisasiIsbn(isbn) {
   return String(isbn || '').replace(/[-\s]/g, '').trim().toUpperCase();
 }
@@ -1507,7 +1505,6 @@ function formatTanggalUtc(objekTanggal) {
   const hari = String(objekTanggal.getUTCDate()).padStart(2, '0');
   return `${tahun}-${bulan}-${hari}`;
 }
-
 
 // ---------- keamanan (Lapis 1: API Key, Lapis 2: JWT, Lapis 3: Role) ----------
 async function periksaKunciApi(req) {
@@ -1609,7 +1606,6 @@ function wajibPeran(pengguna, daftarPeranDiizinkan) {
   }
   return pengguna;
 }
-
 
 // ---------- integrasi 2 public API dengan resilience ----------
 async function ambilMetadataOpenLibrary(isbn) {
@@ -1852,7 +1848,6 @@ async function hitungJatuhTempoKerja(tanggalPinjam) {
     holidayNote
   };
 }
-
 
 // ---------- penerjemah bentuk versi (/v1 vs /v2) ----------
 function bentukBukuV1(buku) {
@@ -1993,22 +1988,7 @@ git switch -c feat/rest-versioning
 ### Langkah 2 — Perubahan pada `server.js` oleh Bagus (3 Titik Jelas)
 
 #### Titik 1: Sisipkan `bentukBukuV2` serta Logika Bisnis Buku & Peminjaman
-* **Cari** fungsi `bentukBukuV1(buku)` dan baris komentar `// ---------- handler REST ----------` yang berada tepat di bawahnya:
-  ```javascript
-  function bentukBukuV1(buku) {
-    return {
-      id: buku.id,
-      isbn: buku.isbn,
-      title: buku.title,
-      author: buku.author,
-      category: buku.category,
-      stock: buku.availableStock
-    };
-  }
-
-  // ---------- handler REST ----------
-  ```
-* **Tempelkan** kode berikut **TEPAT DI BAWAH kurung kurawal penutup `bentukBukuV1`** (yakni **TEPAT DI ATAS** baris `// ---------- handler REST ----------`):
+* **Tempelkan** kode berikut **TEPAT DI BAWAH fungsi `bentukBukuV1`** (yakni **TEPAT DI ATAS** baris `// ---------- handler REST ----------`):
 ```javascript
 async function bentukBukuV2(buku) {
   const externalMetadata = await ambilMetadataOpenLibrary(buku.isbn);
@@ -2026,7 +2006,6 @@ async function bentukBukuV2(buku) {
     externalMetadata: externalMetadata
   };
 }
-
 
 // ---------- logika bisnis buku ----------
 async function siapkanDataBukuBersih(input, bukuLama = null) {
@@ -2162,7 +2141,6 @@ async function hapusDataBuku(id) {
   await simpanDataBuku(daftarBuku);
 }
 
-
 // ---------- logika bisnis peminjaman ----------
 async function tambahDataPeminjaman(input, pengguna) {
   if (input === null || typeof input !== 'object' || Array.isArray(input)) {
@@ -2295,22 +2273,10 @@ function saringKoleksiBuku(daftarBuku, { title, isbn, category }) {
   }
   return hasil;
 }
-
 ```
 
 #### Titik 2: Sisipkan Seluruh Handler REST `v1` dan `v2`
-* **Cari** akhir fungsi `tanganiLogin(req, res)` dan baris komentar `// ---------- router ----------` yang berada tepat di bawahnya:
-  ```javascript
-    kirimJSON(res, 200, {
-      token: buatToken(pengguna),
-      tokenType: 'Bearer',
-      expiresIn: MASA_TOKEN
-    });
-  }
-
-  // ---------- router ----------
-  ```
-* **Tempelkan** kode berikut **TEPAT DI BAWAH kurung kurawal penutup `tanganiLogin`** (yakni **TEPAT DI ATAS** baris `// ---------- router ----------`):
+* **Tempelkan** kode berikut **TEPAT DI BAWAH fungsi `tanganiLogin`** (yakni **TEPAT DI ATAS** baris `// ---------- router ----------`):
 ```javascript
 async function tanganiBukuV1(req, res, url, alamat) {
   if (alamat.length === 1) {
@@ -2460,12 +2426,10 @@ async function hapusPeminjamanV2(req, res, id) {
   res.writeHead(204);
   res.end();
 }
-
 ```
 
 #### Titik 3: Ganti Fungsi `router` dengan Router Berversi `/v1` & `/v2`
-* **Hapus** fungsi `router` yang lama, mulai dari baris `// ---------- router ----------` **sampai tepat di atas** baris `// ---------- server ----------`.
-* **Gantikan** dengan kode `router` berikut:
+* **Hapus** dari baris `// ---------- router ----------` **sampai tepat di atas** `// ---------- server ----------`, lalu **gantikan** dengan:
 ```javascript
 // ---------- router ----------
 async function router(req, res) {
@@ -2563,13 +2527,16 @@ async function router(req, res) {
 
   return kirimError(res, 404, 'Endpoint tidak ditemukan');
 }
-
 ```
 
 ### (Alternatif Anti-Bingung Bagus) Kode Utuh `server.js` Hasil Akhir Tahap 3
-Atau langsung salin dan ganti seluruh isi `server.js` dengan kode utuh Tahap 3 berikut:
-
 ```javascript
+console.log('HUMAIRA ISLAMI RISYA ADAM  || F5512510006');
+console.log('BAGUS ALDY PUTRA           || F5512510009');
+console.log('ANDHIN ANGGRAINI BANTULU   || F5512510010');
+console.log('CUT SAFIRA                 || F5512510022');
+console.log('MOH AKBAR NUSANTARA        || F5512520037');
+
 const http = require('http');
 const fs = require('fs/promises');
 const path = require('path');
@@ -2597,7 +2564,6 @@ console.log('API Layanan Katalog & Peminjaman Buku — Perpusda Sulteng');
 console.log('Kelompok 4 — Mata Kuliah Rekayasa API (F09252013)');
 console.log('==============================================================');
 
-
 // ---------- helper respons ----------
 function kirimJSON(res, statusCode, data) {
   const body = JSON.stringify(data);
@@ -2611,7 +2577,6 @@ function kirimJSON(res, statusCode, data) {
 function kirimError(res, statusCode, pesan) {
   kirimJSON(res, statusCode, { error: pesan });
 }
-
 
 // ---------- helper data ----------
 async function bacaJsonArrayAman(lokasiFile, namaFileLog) {
@@ -2655,7 +2620,6 @@ async function bacaDataKunciApi() {
   return bacaJsonArrayAman(FILE_KUNCI_API, 'kunci-api.json');
 }
 
-
 // ---------- helper request & waktu ----------
 function buatError(statusCode, pesan) {
   const err = new Error(pesan);
@@ -2681,7 +2645,6 @@ function bacaBody(req) {
   });
 }
 
-
 function normalisasiIsbn(isbn) {
   return String(isbn || '').replace(/[-\s]/g, '').trim().toUpperCase();
 }
@@ -2701,7 +2664,6 @@ function formatTanggalUtc(objekTanggal) {
   const hari = String(objekTanggal.getUTCDate()).padStart(2, '0');
   return `${tahun}-${bulan}-${hari}`;
 }
-
 
 // ---------- keamanan (Lapis 1: API Key, Lapis 2: JWT, Lapis 3: Role) ----------
 async function periksaKunciApi(req) {
@@ -2803,7 +2765,6 @@ function wajibPeran(pengguna, daftarPeranDiizinkan) {
   }
   return pengguna;
 }
-
 
 // ---------- integrasi 2 public API dengan resilience ----------
 async function ambilMetadataOpenLibrary(isbn) {
@@ -3047,7 +3008,6 @@ async function hitungJatuhTempoKerja(tanggalPinjam) {
   };
 }
 
-
 // ---------- penerjemah bentuk versi (/v1 vs /v2) ----------
 function bentukBukuV1(buku) {
   return {
@@ -3076,7 +3036,6 @@ async function bentukBukuV2(buku) {
     externalMetadata: externalMetadata
   };
 }
-
 
 // ---------- logika bisnis buku ----------
 async function siapkanDataBukuBersih(input, bukuLama = null) {
@@ -3212,7 +3171,6 @@ async function hapusDataBuku(id) {
   await simpanDataBuku(daftarBuku);
 }
 
-
 // ---------- logika bisnis peminjaman ----------
 async function tambahDataPeminjaman(input, pengguna) {
   if (input === null || typeof input !== 'object' || Array.isArray(input)) {
@@ -3345,7 +3303,6 @@ function saringKoleksiBuku(daftarBuku, { title, isbn, category }) {
   }
   return hasil;
 }
-
 
 // ---------- handler REST ----------
 async function tanganiLogin(req, res) {
@@ -3529,7 +3486,6 @@ async function hapusPeminjamanV2(req, res, id) {
   res.end();
 }
 
-
 // ---------- router ----------
 async function router(req, res) {
   const url = new URL(req.url, 'http://localhost');
@@ -3627,7 +3583,6 @@ async function router(req, res) {
   return kirimError(res, 404, 'Endpoint tidak ditemukan');
 }
 
-
 // ---------- server ----------
 const server = http.createServer(async (req, res) => {
   console.log(`${new Date().toISOString()} ${req.method} ${req.url}`);
@@ -3676,7 +3631,6 @@ npm install graphql@16
 ```
 
 ### Langkah 2 — Ganti Seluruh Isi `package.json`
-Buka `package.json`, hapus seluruh isinya, lalu gantikan dengan kode berikut:
 ```json
 {
   "name": "projek-api-kelompok-4",
@@ -3705,26 +3659,13 @@ Buka `package.json`, hapus seluruh isinya, lalu gantikan dengan kode berikut:
 
 ### Langkah 3 — Perubahan pada `server.js` oleh Andhin (3 Titik Jelas)
 
-#### Titik 1: Tambahkan Pemanggilan Module `graphql` di Baris ke-5 `server.js`
-* **Cari** 4 baris paling atas `server.js`:
-  ```javascript
-  const http = require('http');
-  const fs = require('fs/promises');
-  const path = require('path');
-  const crypto = require('crypto');
-  ```
-* **Tambahkan** 1 baris baru tepat di bawah `const crypto = require('crypto');` sehingga menjadi:
-  ```javascript
-  const http = require('http');
-  const fs = require('fs/promises');
-  const path = require('path');
-  const crypto = require('crypto');
-  const { buildSchema, graphql } = require('graphql');
-  ```
+#### Titik 1: Tambahkan Pemanggilan Module `graphql` tepat di bawah `const crypto = require('crypto');`
+```javascript
+const { buildSchema, graphql } = require('graphql');
+```
 
 #### Titik 2: Sisipkan Schema, Fungsi Pelengkap, Resolver, & Handler GraphQL
-* **Cari** baris komentar `// ---------- router ----------`.
-* **Tempelkan** seluruh kode GraphQL berikut **TEPAT DI ATAS** baris `// ---------- router ----------` (yakni tepat di bawah fungsi `hapusPeminjamanV2`):
+* **Tempelkan** kode berikut **TEPAT DI ATAS** baris `// ---------- router ----------`:
 ```javascript
 // ---------- graphql: schema ----------
 const schema = buildSchema(`
@@ -3900,35 +3841,23 @@ async function tanganiGraphQL(req, res) {
 
   kirimJSON(res, 200, hasil);
 }
-
 ```
 
-#### Titik 3: Daftarkan Route `/graphql` di dalam Fungsi `router`
-* **Cari** bagian awal fungsi `router(req, res)`:
-  ```javascript
-    if (segmen[0] === 'login' && segmen.length === 1) {
-      return tanganiLogin(req, res);
-    }
-
-    // Seluruh endpoint REST wajib diawali versi /v1 atau /v2
-  ```
-* **Sisipkan** 3 baris `if` untuk `graphql` tepat di bawah blok `if (segmen[0] === 'login'...)` sehingga menjadi:
-  ```javascript
-    if (segmen[0] === 'login' && segmen.length === 1) {
-      return tanganiLogin(req, res);
-    }
-
-    if (segmen[0] === 'graphql' && segmen.length === 1) {
-      return tanganiGraphQL(req, res);
-    }
-
-    // Seluruh endpoint REST wajib diawali versi /v1 atau /v2
-  ```
+#### Titik 3: Daftarkan Route `/graphql` di dalam Fungsi `router` tepat di bawah blok `if (segmen[0] === 'login'...)`
+```javascript
+  if (segmen[0] === 'graphql' && segmen.length === 1) {
+    return tanganiGraphQL(req, res);
+  }
+```
 
 ### (Alternatif Anti-Bingung Andhin) Kode Utuh `server.js` Hasil Akhir Tahap 4 (Final)
-Atau langsung salin dan ganti seluruh isi `server.js` dengan kode utuh final berikut:
-
 ```javascript
+console.log('HUMAIRA ISLAMI RISYA ADAM  || F5512510006');
+console.log('BAGUS ALDY PUTRA           || F5512510009');
+console.log('ANDHIN ANGGRAINI BANTULU   || F5512510010');
+console.log('CUT SAFIRA                 || F5512510022');
+console.log('MOH AKBAR NUSANTARA        || F5512520037');
+
 const http = require('http');
 const fs = require('fs/promises');
 const path = require('path');
@@ -5175,8 +5104,6 @@ server.listen(PORT, () => {
 ```
 
 ### Langkah 4 — Buat File Baru `client-konsol.js` (Sejajar dengan `server.js`)
-Buat file baru bernama `client-konsol.js` lalu tempelkan seluruh kode berikut:
-
 ```javascript
 const readline = require('readline/promises');
 const { stdin: input, stdout: output } = require('process');
@@ -5623,8 +5550,6 @@ git switch -c docs/openapi-testing
 ```
 
 ### Langkah 2 — Buat File Baru `openapi.yaml` (Sejajar dengan `server.js`)
-Buat file baru bernama `openapi.yaml` lalu tempelkan seluruh kode berikut:
-
 ```yaml
 openapi: 3.0.3
 info:
@@ -6376,8 +6301,6 @@ components:
 ```
 
 ### Langkah 3 — Buat File Baru `postman_collection.json` (Sejajar dengan `server.js`)
-Buat file baru bernama `postman_collection.json` lalu tempelkan seluruh kode berikut:
-
 ```json
 {
   "info": {
@@ -7863,8 +7786,6 @@ Buat file baru bernama `postman_collection.json` lalu tempelkan seluruh kode ber
 ```
 
 ### Langkah 4 — Buat File Baru `README.md` (Sejajar dengan `server.js`)
-Buat file baru bernama `README.md` lalu tempelkan seluruh kode berikut:
-
 ````markdown
 # API Layanan Katalog & Peminjaman Buku — Perpusda Sulawesi Tengah
 
@@ -8016,8 +7937,6 @@ git push origin v2.0.0
 ---
 
 ## Verifikasi Akhir Riwayat Git (Untuk Screenshot Laporan Bab 7 & Bab 9)
-
-Setelah Tahap 5 selesai, jalankan perintah berikut di terminal:
 
 ```bash
 git log --oneline --graph --all
