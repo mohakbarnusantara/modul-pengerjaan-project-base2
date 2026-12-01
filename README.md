@@ -176,7 +176,7 @@ const fs = require('fs/promises');
 const path = require('path');
 
 // ---------- konfigurasi & konstanta ----------
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = 3000;
 const FILE_BUKU = path.join(__dirname, 'data', 'buku.json');
 
 console.log('==============================================================');
@@ -589,7 +589,7 @@ const fs = require('fs/promises');
 const path = require('path');
 
 // ---------- konfigurasi & konstanta ----------
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = 3000;
 const FILE_BUKU = path.join(__dirname, 'data', 'buku.json');
 
 console.log('==============================================================');
@@ -1035,7 +1035,6 @@ console.log(`Pengguna ${username} (${fullName}) dengan role ${role} berhasil dib
 
 1. File **`.env`** (sejajar dengan `server.js`):
 ```env
-PORT=3000
 RAHASIA_TOKEN=kunci-rahasia-perpusda-sulawesi-tengah-2026-aman
 ```
 
@@ -1071,7 +1070,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 // ---------- konfigurasi & konstanta ----------
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = 3000;
 const RAHASIA_TOKEN = process.env.RAHASIA_TOKEN;
 const MASA_TOKEN = 3600;
 const TANGGAL_V1_BERAKHIR = '2027-06-30T00:00:00Z';
@@ -1384,7 +1383,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 // ---------- konfigurasi & konstanta ----------
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = 3000;
 const RAHASIA_TOKEN = process.env.RAHASIA_TOKEN;
 const MASA_TOKEN = 3600;
 const TANGGAL_V1_BERAKHIR = '2027-06-30T00:00:00Z';
@@ -2543,7 +2542,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 // ---------- konfigurasi & konstanta ----------
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = 3000;
 const RAHASIA_TOKEN = process.env.RAHASIA_TOKEN;
 const MASA_TOKEN = 3600;
 const TANGGAL_V1_BERAKHIR = '2027-06-30T00:00:00Z';
@@ -3865,7 +3864,7 @@ const crypto = require('crypto');
 const { buildSchema, graphql } = require('graphql');
 
 // ---------- konfigurasi & konstanta ----------
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = 3000;
 const RAHASIA_TOKEN = process.env.RAHASIA_TOKEN;
 const MASA_TOKEN = 3600;
 const TANGGAL_V1_BERAKHIR = '2027-06-30T00:00:00Z';
@@ -7844,7 +7843,6 @@ npm install
 ### Langkah 2 — Buat File `.env`
 Buat file `.env` sejajar dengan `server.js`:
 ```env
-PORT=3000
 RAHASIA_TOKEN=kunci-rahasia-perpusda-sulawesi-tengah-2026-aman
 ```
 
